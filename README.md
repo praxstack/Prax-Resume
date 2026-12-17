@@ -1,76 +1,81 @@
-# Prax Resume
+[![Résumé library for Prakhar Shekhar Parthasarthi](docs/library/library.jpg)](https://praxstack.github.io/Prax-Resume/downloads/)
 
-Personal resume of **Prakhar Shekhar Parthasarthi** — Software Engineer (Java / JVM / Distributed Systems).
+# Prakhar Shekhar Parthasarthi
 
-Static HTML + CSS. Headless Chromium exports PDFs for upload-ready artifacts.
+**Software Engineer** · Delhi, India · Open to relocate anywhere
 
-## KaTeX Pro + role variants
+[Browse all 36 PDFs](https://praxstack.github.io/Prax-Resume/downloads/) &nbsp; / &nbsp; [Portfolio](https://prax-portfolio-one.vercel.app/) &nbsp; / &nbsp; [Release notes](https://github.com/praxstack/Prax-Resume/releases/tag/v1.4.0) &nbsp; / &nbsp; [Complete ZIP](https://github.com/praxstack/Prax-Resume/releases/download/v1.4.0/Prakhar-Complete.zip)
 
-Twelve **KaTeX Pro B&amp;W A4** résumés live in the repo root (`Prakhar — KaTeX Pro …`, `Prakhar — FTE 2 …`, etc.). **HTML and PDF are build artifacts** — prose and metrics come from `scripts/build-role-resumes.mjs` (single source of truth). CSS templates sit in `templates/katex-1-pager.css` and `templates/katex-2-pager.css`.
+## Engineering
 
-Regenerate HTML + PDF after editing bullets:
+For most referrals, send the two-page PDF. The longer CV adds examples of how I handled flight updates, large payloads and recurring incidents at Amazon.
+
+| Edition | Download | Source |
+|---|---|---|
+| Software engineering · 2 pages | **[Get PDF](https://github.com/praxstack/Prax-Resume/releases/download/v1.4.0/Prakhar-Tech-2p.pdf)** | [HTML](Prakhar-Tech-2p.html) |
+| Extended technical CV · 3 pages | [Get PDF](https://github.com/praxstack/Prax-Resume/releases/download/v1.4.0/Prakhar-Tech-3p.pdf) | [HTML](Prakhar-Tech-3p.html) |
+
+[Both engineering PDFs](https://github.com/praxstack/Prax-Resume/releases/download/v1.4.0/Prakhar-Engineering.zip) · [Browse previews](https://praxstack.github.io/Prax-Resume/downloads/#engineering)
+
+> [!NOTE]
+> The two engineering PDFs above have my current Delhi location. Older editions below retain the contact details and project descriptions from their original publication dates.
+
+## Role editions
+
+Seven black-and-white profiles, each in two lengths. [Browse by role](https://praxstack.github.io/Prax-Resume/downloads/#role-editions) · [Download all 14](https://github.com/praxstack/Prax-Resume/releases/download/v1.4.0/Prakhar-Roles.zip)
+
+| Profile | Focus | PDFs |
+|---|---|---|
+| SDE II | Distributed systems and Java services | [1 page](Prakhar%20%E2%80%94%20SDE%202%20%E2%80%94%201-Pager.pdf) · [2 pages](Prakhar%20%E2%80%94%20SDE%202%20%E2%80%94%202-Pager.pdf) |
+| Full-stack engineering | Java, React and AWS | [1 page](Prakhar%20%E2%80%94%20FTE%202%20%E2%80%94%201-Pager.pdf) · [2 pages](Prakhar%20%E2%80%94%20FTE%202%20%E2%80%94%202-Pager.pdf) |
+| Forward deployed engineering | Customer-facing systems and delivery | [1 page](Prakhar%20%E2%80%94%20FDE%20%E2%80%94%201-Pager.pdf) · [2 pages](Prakhar%20%E2%80%94%20FDE%20%E2%80%94%202-Pager.pdf) |
+| Applied AI engineering | AI features and backend services | [1 page](Prakhar%20%E2%80%94%20SDE%20AI%20%E2%80%94%201-Pager.pdf) · [2 pages](Prakhar%20%E2%80%94%20SDE%20AI%20%E2%80%94%202-Pager.pdf) |
+| Generative AI and LLMs | Model integration and AWS Bedrock | [1 page](Prakhar%20%E2%80%94%20GenAI%20LLM%20%E2%80%94%201-Pager.pdf) · [2 pages](Prakhar%20%E2%80%94%20GenAI%20LLM%20%E2%80%94%202-Pager.pdf) |
+| Member of Technical Staff | Systems, correctness and AI infrastructure | [1 page](Prakhar%20%E2%80%94%20MTS%20%E2%80%94%201-Pager.pdf) · [2 pages](Prakhar%20%E2%80%94%20MTS%20%E2%80%94%202-Pager.pdf) |
+| KaTeX Pro | Classic black-and-white full-stack edition | [1 page](Prakhar%20%E2%80%94%20KaTeX%20Pro%201-Pager.pdf) · [2 pages](Prakhar%20%E2%80%94%20KaTeX%20Pro%202-Pager.pdf) |
+
+## Peepul · Education and technology
+
+| Edition | PDF | HTML |
+|---|---|---|
+| Digital literacy · original draft | [1 page](https://github.com/praxstack/Prax-Resume/releases/download/v1.4.0/Prakhar-Peepul-1p.pdf) | [Source](Prakhar%20%E2%80%94%20Peepul%20Digital%20Literacy.html) |
+| Cross-team referral | [2 pages](https://github.com/praxstack/Prax-Resume/releases/download/v1.4.0/Prakhar-Peepul-2p.pdf) | [Source](Prakhar-Peepul-2p.html) |
+| Extended project portfolio | [3 pages](https://github.com/praxstack/Prax-Resume/releases/download/v1.4.0/Prakhar-Peepul-3p.pdf) | [Source](Prakhar-Peepul-3p.html) |
+
+[Project evidence](docs/peepul/projects/) · [Browse previews](https://praxstack.github.io/Prax-Resume/downloads/#peepul) · [Download all three](https://github.com/praxstack/Prax-Resume/releases/download/v1.4.0/Prakhar-Peepul.zip)
+
+## Design archive
+
+[![Fifteen résumé treatments including Riso Zine, Blueprint, Terminal Phosphor and Letterpress](docs/library/designs.jpg)](https://praxstack.github.io/Prax-Resume/downloads/#design-archive)
+
+[Explore 15 designs](https://praxstack.github.io/Prax-Resume/downloads/#design-archive) · [Download the collection](https://github.com/praxstack/Prax-Resume/releases/download/v1.4.0/Prakhar-Designs.zip) · [Source files](resumes-v2/)
+
+## Earlier editions
+
+[Original one-page PDF](Prakhar%20Shekhar%20Parthasarthi%20Resume.pdf) · [Engineering v3 PDF](Prakhar%20Shekhar%20Parthasarthi%20Resume%20-%20v3.pdf) · [Browse both](https://praxstack.github.io/Prax-Resume/downloads/#earlier-editions)
+
+<details>
+<summary><strong>Build, test and publish</strong></summary>
+
+The downloads page reads a generated manifest in <code>downloads/catalog.js</code>. Previews come from the actual first page of every PDF. The HTML links open source files on the matching GitHub tag. The public site contains the library and PDFs only.
+
+Install Node.js, Python 3.10+ and Poppler. Use a fresh output directory for each build.
 
 ```sh
-npm install
-npx playwright install chromium   # first time only
-npm run build:roles               # writes all 12 HTML + 12 PDF, layout-gated
-npm run check:roles               # fail if committed HTML ≠ generator (CI)
-npm run audit:content             # PII, honesty, role keywords
-npm run audit:ats             # resume-parser-ats (PDF) + content audit (GenAI LLM default)
+npm ci
+npx playwright install chromium
+npm test
+python3 scripts/resume-library.py --output .build/v1.4.0
+node scripts/check-library.mjs
+python3 -m http.server 5173 --directory .build/v1.4.0/site
 ```
 
-`npm test` runs the canonical v3 contract, theme checks, and all KaTeX audits above.
+Open [the local gallery](http://localhost:5173/downloads/). Run <code>node scripts/check-library.mjs http://localhost:5173/downloads/</code> to check the primary download against the committed PDF.
 
-## Structure
+The <code>site</code> output is the root of the dedicated <code>gh-pages</code> branch. Upload files from <code>release</code> as assets of the matching release. Run <code>shasum -a 256 -c SHA256SUMS.txt</code> from a directory containing all release assets to verify them.
 
-```
-Prax-Resume/
-├── index.html            # Semantic markup only
-├── css/
-│   ├── reset.css         # Minimal reset + base typography
-│   ├── resume.css        # Screen styles (editorial / engineering)
-│   └── print.css         # @page + print refinements (A4)
-├── scripts/
-│   └── build-pdf.mjs     # Headless Chromium → resume.pdf
-├── package.json
-└── README.md
-```
+For the role pack, edit <code>scripts/build-role-resumes.mjs</code> and the templates. Run <code>npm run build:roles</code>, <code>npm run check:roles</code>, <code>npm run audit:content</code> and <code>npm run audit:ats</code>. The Peepul editions have [separate export instructions](docs/peepul/).
 
-## Design
+</details>
 
-- **Type**: IBM Plex Serif (display) + IBM Plex Sans (body) + IBM Plex Mono (code)
-- **Accent**: rust `#8C2B12` on ink `#0B1524`, paper `#FDFBF5`
-- **Single-column** layout — ATS-parser-safe, no multi-column grids
-- **Print-ready**: tuned for A4, single-page target
-
-## Local preview
-
-Open `index.html` directly, or serve:
-
-```sh
-python3 -m http.server 5173
-# → http://localhost:5173
-```
-
-## Export to PDF
-
-One-command headless build (recommended):
-
-```sh
-npm install
-npx playwright install chromium   # first time only
-npm run pdf                       # → resume.pdf
-```
-
-Or from the browser:
-
-1. Open `index.html`
-2. ⌘P / Ctrl-P
-3. Destination → **Save as PDF**
-4. Paper size → **A4**
-5. Margins → **Default** (print.css defines `@page` margins)
-6. Background graphics → **On** (preserves accent colour)
-
-## License
-
-Personal — all rights reserved.
+[Changelog](CHANGELOG.md) · [Geist font license](downloads/fonts/OFL.txt) · Personal résumé materials © Prakhar Shekhar Parthasarthi. All rights reserved.

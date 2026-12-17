@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.4.0 — 2026-12-17
+
+### Engineering
+
+- Added two- and three-page A4 résumés with Delhi as the current location, worldwide relocation availability and direct links to engineering projects.
+
+### Education and technology
+
+- Included the three Peepul editions and a public collection of project examples.
+
+### Downloads and archives
+
+- Published a [searchable download page](https://praxstack.github.io/Prax-Resume/downloads/) with real previews, page filters and links to PDF and HTML files.
+- Grouped 36 PDFs into engineering, roles, Peepul, design archive and earlier editions. The 34 older documents retain previous location details.
+- Added five downloadable PDF assets, five ZIP collections and SHA-256 checksums. [Release notes](docs/library/v1.4.0.md)
+
 ## 1.3.0 — 2026-10-05
 
 ### GenAI / LLM targeting
