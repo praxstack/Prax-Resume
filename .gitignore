@@ -10,3 +10,6 @@ Prakhar Shekhar Parthasarthi Resume Apr 2026.pdf
 
 # Local design sessions contain temporary access tokens
 .superpowers/
+
+# Generated publication bundles
+.build/
