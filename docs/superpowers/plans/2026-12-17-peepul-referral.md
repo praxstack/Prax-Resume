@@ -14,7 +14,7 @@ Keep the one-page original. Use the navy header, teal accents, 10 pt body and si
 
 ## Tasks
 
-- [ ] Assemble the public source index in docs/peepul/projects. Check every link without GitHub credentials. Exclude session material and scan extracts with gitleaks.
-- [ ] Write Prakhar-Peepul-2p.html for forwarding and Prakhar-Peepul-3p.html for the expanded record. Include contact details, employment outcomes, learning projects, education and interests. Link each project in place.
-- [ ] Export each document with node scripts/build-pdf.mjs and set all page boxes to 210 by 297 mm. Inspect pdfinfo -box, pdfinfo -url, pdffonts and pdftotext. Render all five pages with pdftoppm and inspect breaks, readability and margins.
-- [ ] Save both formats in Downloads. Compare bytes with cmp. Retain the portfolio evidence notes in its own repository. Merge each feature branch through a PR and compare local and remote main.
+- [x] Assemble the public source index in docs/peepul/projects. Check every link without GitHub credentials. Exclude session material and scan extracts with gitleaks.
+- [x] Write Prakhar-Peepul-2p.html for forwarding and Prakhar-Peepul-3p.html for the expanded record. Include contact details, employment outcomes, learning projects, education and interests. Link each project in place.
+- [x] Export with scripts/export-peepul.py using node scripts/build-pdf.mjs and set all page boxes to 210 by 297 mm. Inspect pdfinfo -box, pdfinfo -url, pdffonts and pdftotext. Render all five pages with pdftoppm and inspect breaks, readability and margins.
+- [x] Save both formats in Downloads. Compare bytes with cmp. Retain the portfolio evidence notes in its own repository. Merge each feature branch through a PR and compare local and remote main.
