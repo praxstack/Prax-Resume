@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReviseFlow — Kanban + Spaced Revision</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Auth Screen -->
+    <div id="auth-screen" class="auth-screen">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="logo">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                        <rect width="48" height="48" rx="12" fill="#13ECC8"/>
+                        <path d="M14 16h8v8h-8zM26 16h8v8h-8zM14 28h8v8h-8zM26 28h8v4a4 4 0 01-4 4h-4v-8z" fill="#0D1B19"/>
+                        <circle cx="30" cy="32" r="3" fill="#FF8C42"/>
+                    </svg>
+                </div>
+                <h1>ReviseFlow</h1>
+                <p class="tagline">Kanban meets spaced repetition</p>
+            </div>
+
+
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+            </form>
+
+            <!-- Hidden register form (kept for code compatibility) -->
+            <form id="register-form" class="auth-form" style="display: none;">
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" placeholder="••••••••" minlength="6">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+            </form>
+
+            <div id="auth-error" class="auth-error"></div>
+        </div>
+
+        <div class="auth-decoration">
+            <div class="decoration-card card-1">
+                <span class="card-tag">Day 1</span>
+                <span class="card-title">Learn Firebase</span>
+            </div>
+            <div class="decoration-card card-2">
+                <span class="card-tag">Day 7</span>
+                <span class="card-title">Review Concepts</span>
+            </div>
+            <div class="decoration-card card-3">
+                <span class="card-tag">Day 30</span>
+                <span class="card-title">Master It!</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo-small">
+                    <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                        <rect width="48" height="48" rx="12" fill="#13ECC8"/>
+                        <path d="M14 16h8v8h-8zM26 16h8v8h-8zM14 28h8v8h-8zM26 28h8v4a4 4 0 01-4 4h-4v-8z" fill="#0D1B19"/>
+                        <circle cx="30" cy="32" r="3" fill="#FF8C42"/>
+                    </svg>
+                </div>
+                <h1 class="app-title">ReviseFlow</h1>
+            </div>
+
+            <div class="header-center">
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="kanban">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="5" height="18" rx="1"/>
+                            <rect x="10" y="3" width="5" height="12" rx="1"/>
+                            <rect x="17" y="3" width="5" height="8" rx="1"/>
+                        </svg>
+                        Kanban
+                    </button>
+                    <button class="view-btn" data-view="revision">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12,6 12,12 16,14"/>
+                        </svg>
+                        Revision
+                        <span id="revision-badge" class="badge hidden">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="search-box">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Search tasks...">
+                </div>
+                <div class="user-menu">
+                    <button id="user-btn" class="user-btn">
+                        <span id="user-avatar">U</span>
+                    </button>
+                    <div id="user-dropdown" class="user-dropdown hidden">
+                        <div class="user-info">
+                            <span id="user-email">user@email.com</span>
+                        </div>
+                        <button id="logout-btn" class="dropdown-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                                <polyline points="16,17 21,12 16,7"/>
+                                <line x1="21" y1="12" x2="9" y2="12"/>
+                            </svg>
+                            Sign Out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tag Filter Bar -->
+        <div class="filter-bar">
+            <div class="filter-tags" id="filter-tags">
+                <button class="filter-tag active" data-tag="all">All</button>
+            </div>
+        </div>
+
+        <!-- Kanban View -->
+        <main id="kanban-view" class="kanban-view">
+            <div class="kanban-board">
+                <!-- Todo Column -->
+                <div class="kanban-column" data-status="todo">
+                    <div class="column-header">
+                        <div class="column-title">
+                            <span class="column-icon">📋</span>
+                            <h2>Todo</h2>
+                            <span class="task-count" id="todo-count">0</span>
+                        </div>
+                        <button class="add-task-btn" data-status="todo">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="task-list" id="todo-list" data-status="todo"></div>
+                </div>
+
+                <!-- In Progress Column -->
+                <div class="kanban-column" data-status="in-progress">
+                    <div class="column-header">
+                        <div class="column-title">
+                            <span class="column-icon">🔄</span>
+                            <h2>In Progress</h2>
+                            <span class="task-count" id="in-progress-count">0</span>
+                        </div>
+                        <button class="add-task-btn" data-status="in-progress">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="task-list" id="in-progress-list" data-status="in-progress"></div>
+                </div>
+
+                <!-- Done Column -->
+                <div class="kanban-column column-done" data-status="done">
+                    <div class="column-header">
+                        <div class="column-title">
+                            <span class="column-icon">✅</span>
+                            <h2>Done</h2>
+                            <span class="task-count" id="done-count">0</span>
+                        </div>
+                    </div>
+                    <div class="task-list" id="done-list" data-status="done"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Revision View -->
+        <main id="revision-view" class="revision-view hidden">
+            <div class="revision-lanes">
+                <!-- Overdue Lane -->
+                <div class="revision-lane lane-overdue">
+                    <div class="lane-header">
+                        <div class="lane-title">
+                            <span class="lane-icon">🔥</span>
+                            <h2>Overdue</h2>
+                            <span class="task-count" id="overdue-count">0</span>
+                        </div>
+                    </div>
+                    <div class="revision-tasks" id="overdue-tasks"></div>
+                </div>
+
+                <!-- Today Lane -->
+                <div class="revision-lane lane-today">
+                    <div class="lane-header">
+                        <div class="lane-title">
+                            <span class="lane-icon">📅</span>
+                            <h2>Due Today</h2>
+                            <span class="task-count" id="today-count">0</span>
+                        </div>
+                    </div>
+                    <div class="revision-tasks" id="today-tasks"></div>
+                </div>
+
+                <!-- Next 7 Days Lane -->
+                <div class="revision-lane lane-week">
+                    <div class="lane-header">
+                        <div class="lane-title">
+                            <span class="lane-icon">📆</span>
+                            <h2>Next 7 Days</h2>
+                            <span class="task-count" id="week-count">0</span>
+                        </div>
+                    </div>
+                    <div class="revision-tasks" id="week-tasks"></div>
+                </div>
+
+                <!-- Next 30 Days Lane -->
+                <div class="revision-lane lane-month">
+                    <div class="lane-header">
+                        <div class="lane-title">
+                            <span class="lane-icon">🗓️</span>
+                            <h2>Next 30 Days</h2>
+                            <span class="task-count" id="month-count">0</span>
+                        </div>
+                    </div>
+                    <div class="revision-tasks" id="month-tasks"></div>
+                </div>
+
+                <!-- Completed Revisions -->
+                <div class="revision-lane lane-completed">
+                    <div class="lane-header">
+                        <div class="lane-title">
+                            <span class="lane-icon">🏆</span>
+                            <h2>Fully Revised</h2>
+                            <span class="task-count" id="completed-count">0</span>
+                        </div>
+                    </div>
+                    <div class="revision-tasks" id="completed-tasks"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="task-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Add Task</h3>
+                <button class="modal-close" id="modal-close">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+                <input type="hidden" id="task-status">
+                <div class="form-group">
+                    <label for="task-title">Title</label>
+                    <input type="text" id="task-title" placeholder="What needs to be done?" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-description">Description</label>
+                    <textarea id="task-description" placeholder="Add details..." rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="task-tags">Tags</label>
+                    <input type="text" id="task-tags" placeholder="work, personal, urgent (comma separated)">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="delete-task-btn" class="btn btn-danger hidden">Delete</button>
+                    <div class="modal-actions-right">
+                        <button type="button" class="btn btn-secondary" id="cancel-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Task</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Firebase SDK -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
