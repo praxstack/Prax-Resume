@@ -1,0 +1,1108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- reading-themes:start -->
+<style id="reading-themes-style">
+:root[data-reading-theme="graphite"]{--rt-bg:#202328 !important;--rt-panel:#292d33 !important;--rt-ink:#eef0ee !important;--rt-muted:#bdc5cd !important;--rt-accent:#9ecbff !important;--rt-border:#74818f !important;--rt-blue:#9ecbff !important}
+:root[data-reading-theme="slate"]{--rt-bg:#1d2834 !important;--rt-panel:#263340 !important;--rt-ink:#edf1f5 !important;--rt-muted:#b8c7d6 !important;--rt-accent:#9cccf4 !important;--rt-border:#70869c !important;--rt-blue:#9ecbff !important}
+:root[data-reading-theme="forest"]{--rt-bg:#1e2b25 !important;--rt-panel:#28372f !important;--rt-ink:#edf1e8 !important;--rt-muted:#becdc0 !important;--rt-accent:#a9d3ed !important;--rt-border:#74877b !important;--rt-blue:#9ecbff !important}
+:root[data-reading-theme="mocha"]{--rt-bg:#2b2421 !important;--rt-panel:#372e29 !important;--rt-ink:#f4ede3 !important;--rt-muted:#d3c1b2 !important;--rt-accent:#c2d3f3 !important;--rt-border:#938173 !important;--rt-blue:#9ecbff !important}
+:root[data-reading-theme="indigo"]{--rt-bg:#242539 !important;--rt-panel:#2f3047 !important;--rt-ink:#eeedf5 !important;--rt-muted:#c5c3db !important;--rt-accent:#b9ccff !important;--rt-border:#8383a2 !important;--rt-blue:#9ecbff !important}
+:root[data-reading-theme="midnight"]{--rt-bg:#0e1219 !important;--rt-panel:#161c26 !important;--rt-ink:#d5dde6 !important;--rt-muted:#a6b3c4 !important;--rt-accent:#99bbdf !important;--rt-border:#627186 !important;--rt-blue:#adc7e6 !important}
+:root[data-reading-theme="amber"]{--rt-bg:#17130d !important;--rt-panel:#221d14 !important;--rt-ink:#e5d4b7 !important;--rt-muted:#c5b192 !important;--rt-accent:#debf88 !important;--rt-border:#8a785d !important;--rt-blue:#adc7e6 !important}
+:root[data-reading-theme="ember"]{--rt-bg:#1b1111 !important;--rt-panel:#291b1a !important;--rt-ink:#e8cebf !important;--rt-muted:#c9aaa2 !important;--rt-accent:#d9b8a0 !important;--rt-border:#8d706a !important;--rt-blue:#adc7e6 !important}
+:root[data-reading-theme="moss"]{--rt-bg:#101811 !important;--rt-panel:#19231b !important;--rt-ink:#d6dfcb !important;--rt-muted:#afc0a8 !important;--rt-accent:#b9cea6 !important;--rt-border:#6e826b !important;--rt-blue:#adc7e6 !important}
+:root[data-reading-theme="plum"]{--rt-bg:#17121d !important;--rt-panel:#221c2b !important;--rt-ink:#ded3e4 !important;--rt-muted:#bfb0ca !important;--rt-accent:#c7b7df !important;--rt-border:#806f8b !important;--rt-blue:#adc7e6 !important}
+/* The injector prepends palette declarations from themes.json. Scoped overrides
+   keep authored typography and meaningful figure geometry intact. */
+:root[data-reading-theme] {
+  color-scheme: dark !important;
+  --paper: var(--rt-bg) !important;
+  --paper-2: var(--rt-panel) !important;
+  --card: var(--rt-panel) !important;
+  --wash: var(--rt-panel) !important;
+  --ink: var(--rt-ink) !important;
+  --ink-2: var(--rt-muted) !important;
+  --muted: var(--rt-muted) !important;
+  --graphite: var(--rt-muted) !important;
+  --graphite-2: var(--rt-muted) !important;
+  --rule: var(--rt-border) !important;
+  --rule-soft: var(--rt-border) !important;
+  --line: var(--rt-border) !important;
+  --border: var(--rt-border) !important;
+  --accent: var(--rt-accent) !important;
+  --blue: var(--rt-blue) !important;
+  --red: #efaa9f !important;
+  --green: #afd2a6 !important;
+  --blue-soft: color-mix(in srgb, var(--rt-blue) 15%, var(--rt-panel)) !important;
+  --red-soft: color-mix(in srgb, #efaa9f 15%, var(--rt-panel)) !important;
+  --green-soft: color-mix(in srgb, #afd2a6 15%, var(--rt-panel)) !important;
+  --accent-soft: color-mix(in srgb, var(--rt-accent) 15%, var(--rt-panel)) !important;
+  --on-blue: var(--rt-bg) !important;
+  --focus: var(--rt-accent) !important;
+  --highlight: color-mix(in srgb, var(--rt-accent) 20%, var(--rt-panel)) !important;
+  --grid: transparent !important;
+  --margin: transparent !important;
+  --shadow: transparent !important;
+  --stroke-grain: none !important;
+  --hl-blend: normal !important;
+}
+:root[data-reading-theme] body { background-color: var(--paper); color: var(--ink); }
+:root[data-reading-theme] a:not(.nb-btn-primary) { color: var(--accent); }
+/* Hide only the notebook's known Board button while a custom theme owns color. */
+:root[data-reading-theme] [title="Switch between paper, chalkboard, and following your theme"] { display: none !important; }
+.rt-launch, .rt-dialog {
+  box-sizing: border-box;
+  color: var(--ink, #202328);
+  background: var(--card, #faf8f2);
+  border: 1px solid var(--rule, #74818f);
+  border-radius: 12px;
+  font: 400 1rem/1.5 system-ui, sans-serif;
+  letter-spacing: normal;
+}
+.rt-launch { position: fixed; z-index: 900; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); min-height: 44px; padding: 8px 14px; cursor: pointer; }
+.rt-dialog { width: min(720px, calc(100% - 24px)); max-width: calc(100% - 24px); max-height: calc(100% - 24px); padding: 24px; overflow: auto; }
+.rt-dialog::backdrop { background: #0009; }
+.rt-dialog *, .rt-dialog *::before, .rt-dialog *::after { box-sizing: border-box; }
+.rt-dialog h2 { margin: 0 0 8px; font: 650 1.4rem/1.3 system-ui, sans-serif; color: inherit; }
+.rt-dialog p { margin: 0 0 16px; font: inherit; }
+.rt-dialog fieldset { min-width: 0; margin: 0 0 18px; padding: 0; border: 0; }
+.rt-dialog legend { margin-bottom: 8px; padding: 0; font-weight: 650; }
+.rt-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.rt-card { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; min-height: 88px; padding: 10px 8px; color: var(--rt-preview-ink); background: var(--rt-preview-bg); border: 2px solid var(--rt-preview-border); border-radius: 8px; cursor: pointer; }
+.rt-card input { appearance: auto; position: static; opacity: 1; width: 24px; height: 24px; min-width: 24px; min-height: 24px; margin: 0; accent-color: var(--rt-preview-ink); }
+.rt-card .rt-aa { font: 600 1.25rem/1 Georgia, serif; }
+.rt-card .rt-name { flex-basis: 100%; font: 500 .875rem/1.3 system-ui, sans-serif; overflow-wrap: anywhere; }
+.rt-card:has(input:checked) { border-color: var(--rt-preview-ink); box-shadow: inset 0 0 0 1px var(--rt-preview-ink); }
+.rt-card:focus-within { outline: 3px solid var(--focus, #2862a7); outline-offset: 2px; }
+.rt-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.rt-actions button { min-height: 44px; padding: 8px 16px; font: inherit; color: inherit; background: var(--paper-2, #fff); border: 1px solid var(--rule, #74818f); border-radius: 6px; cursor: pointer; }
+.rt-launch:focus-visible, .rt-actions button:focus-visible { outline: 3px solid var(--focus, #2862a7); outline-offset: 3px; }
+@media (max-width: 520px) {
+  .rt-dialog { padding: 18px; }
+  .rt-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rt-card { min-height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rt-launch, .rt-dialog, .rt-dialog * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  .rt-launch, .rt-dialog { display: none !important; }
+  :root[data-reading-theme] {
+    color-scheme: light !important;
+    --rt-bg: #ffffff !important; --rt-panel: #f3f4f5 !important;
+    --rt-ink: #202328 !important; --rt-muted: #46515c !important;
+    --rt-accent: #245a8c !important; --rt-border: #697581 !important;
+    --rt-blue: #245a8c !important; --red: #a12e28 !important;
+    --green: #276536 !important; --on-blue: #ffffff !important;
+    --red-soft: #f7e8e5 !important; --green-soft: #e7f0e5 !important;
+  }
+}
+</style>
+<script id="reading-themes-data" type="application/json">{"version":1,"palettes":[{"id":"graphite","name":"Graphite","group":"Dark","bg":"#202328","panel":"#292d33","ink":"#eef0ee","muted":"#bdc5cd","accent":"#9ecbff","border":"#74818f"},{"id":"slate","name":"Slate","group":"Dark","bg":"#1d2834","panel":"#263340","ink":"#edf1f5","muted":"#b8c7d6","accent":"#9cccf4","border":"#70869c"},{"id":"forest","name":"Forest","group":"Dark","bg":"#1e2b25","panel":"#28372f","ink":"#edf1e8","muted":"#becdc0","accent":"#a9d3ed","border":"#74877b"},{"id":"mocha","name":"Mocha","group":"Dark","bg":"#2b2421","panel":"#372e29","ink":"#f4ede3","muted":"#d3c1b2","accent":"#c2d3f3","border":"#938173"},{"id":"indigo","name":"Indigo","group":"Dark","bg":"#242539","panel":"#2f3047","ink":"#eeedf5","muted":"#c5c3db","accent":"#b9ccff","border":"#8383a2"},{"id":"midnight","name":"Midnight","group":"Night","bg":"#0e1219","panel":"#161c26","ink":"#d5dde6","muted":"#a6b3c4","accent":"#99bbdf","border":"#627186"},{"id":"amber","name":"Amber","group":"Night","bg":"#17130d","panel":"#221d14","ink":"#e5d4b7","muted":"#c5b192","accent":"#debf88","border":"#8a785d"},{"id":"ember","name":"Ember","group":"Night","bg":"#1b1111","panel":"#291b1a","ink":"#e8cebf","muted":"#c9aaa2","accent":"#d9b8a0","border":"#8d706a"},{"id":"moss","name":"Moss","group":"Night","bg":"#101811","panel":"#19231b","ink":"#d6dfcb","muted":"#afc0a8","accent":"#b9cea6","border":"#6e826b"},{"id":"plum","name":"Plum","group":"Night","bg":"#17121d","panel":"#221c2b","ink":"#ded3e4","muted":"#bfb0ca","accent":"#c7b7df","border":"#806f8b"}]}</script>
+<script id="reading-themes-script">
+/* For reviewed authored lessons. No eval, remote resources or browser storage. */
+(() => {
+  "use strict";
+  if (window.__readingThemes) return;
+  const root = document.documentElement;
+  const data = JSON.parse(document.getElementById("reading-themes-data").textContent);
+  const palettes = Object.freeze(data.palettes.map(p => Object.freeze({ ...p })));
+  const byId = new Map(palettes.map(p => [p.id, p]));
+  let current = null;
+  let dialog, launcher, status;
+  const radios = new Map();
+  const localLink = anchor => {
+    const raw = anchor.getAttribute("href");
+    if (!raw || raw.startsWith("#") || anchor.hasAttribute("download")) return null;
+    try {
+      const url = new URL(raw, document.baseURI);
+      if (!["http:", "https:", "file:"].includes(url.protocol) ||
+          url.protocol !== location.protocol || url.origin !== location.origin ||
+          !/\.html?$/i.test(url.pathname)) return null;
+      return url;
+    } catch { return null; }
+  };
+  const updateLink = anchor => {
+    const url = localLink(anchor);
+    if (!url) return;
+    if (current) url.searchParams.set("theme", current);
+    else url.searchParams.delete("theme");
+    // Absolute URLs also work when the authored page uses a <base> element.
+    if (anchor.getAttribute("href") !== url.href) anchor.setAttribute("href", url.href);
+  };
+  const updateLinks = () => document.querySelectorAll("a[href]").forEach(updateLink);
+  const apply = (id, { updateURL = true } = {}) => {
+    if (id === "original" || id === null) id = null;
+    else if (!byId.has(id)) throw new RangeError("Unknown reading theme");
+    current = id;
+    if (id) root.dataset.readingTheme = id;
+    else delete root.dataset.readingTheme;
+    if (updateURL) {
+      const url = new URL(location.href);
+      if (id) url.searchParams.set("theme", id);
+      else url.searchParams.delete("theme");
+      try { history.replaceState(history.state, "", url); }
+      catch { /* A restrictive embed may deny URL changes; never loosen it. */ }
+    }
+    radios.forEach((input, key) => { input.checked = key === id; });
+    if (status) status.textContent = id ? `${byId.get(id).name} selected.` : "Original appearance selected.";
+    if (launcher) launcher.setAttribute("aria-label", `Reading theme: ${id ? byId.get(id).name : "Original"}`);
+    updateLinks();
+    return current;
+  };
+  Object.defineProperty(window, "__readingThemes", {
+    value: Object.freeze({ palettes, get current() { return current; }, apply }),
+    writable: false, configurable: false
+  });
+  // Runs in <head>, before lesson/board setup. CSS owns custom tokens separately
+  // from data-board, so later engine initialization cannot reset the selection.
+  const initial = new URL(location.href).searchParams.get("theme");
+  if (byId.has(initial)) apply(initial, { updateURL: false });
+  const make = (tag, attrs = {}, text) => {
+    const node = document.createElement(tag);
+    Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const init = () => {
+    launcher = make("button", { type: "button", class: "rt-launch", "aria-haspopup": "dialog", "aria-controls": "reading-themes-dialog" }, "Reading theme");
+    dialog = make("dialog", { id: "reading-themes-dialog", class: "rt-dialog", "aria-labelledby": "reading-themes-title", "aria-describedby": "reading-themes-note" });
+    dialog.append(make("h2", { id: "reading-themes-title" }, "Reading themes"));
+    dialog.append(make("p", { id: "reading-themes-note" }, "Change page and inline figure colors. Rendered videos and images keep their original colors."));
+    for (const group of ["Dark", "Night"]) {
+      const field = make("fieldset");
+      field.append(make("legend", {}, group));
+      const cards = make("div", { class: "rt-cards" });
+      for (const palette of palettes.filter(p => p.group === group)) {
+        const label = make("label", { class: "rt-card" });
+        label.style.setProperty("--rt-preview-bg", palette.bg);
+        label.style.setProperty("--rt-preview-ink", palette.ink);
+        label.style.setProperty("--rt-preview-border", palette.border);
+        const input = make("input", { type: "radio", name: "reading-theme", value: palette.id });
+        input.checked = current === palette.id;
+        input.addEventListener("change", () => { if (input.checked) apply(palette.id); });
+        radios.set(palette.id, input);
+        label.append(input, make("span", { class: "rt-aa", "aria-hidden": "true" }, "Aa"), make("span", { class: "rt-name" }, palette.name));
+        cards.append(label);
+      }
+      field.append(cards);
+      dialog.append(field);
+    }
+    status = make("p", { role: "status", "aria-live": "polite" });
+    status.textContent = current ? `${byId.get(current).name} selected.` : "Original appearance selected.";
+    const actions = make("div", { class: "rt-actions" });
+    const reset = make("button", { type: "button" }, "Original");
+    reset.addEventListener("click", () => apply(null));
+    const done = make("button", { type: "button" }, "Done");
+    done.addEventListener("click", () => dialog.close());
+    actions.append(reset, done);
+    dialog.append(status, actions);
+    document.body.append(launcher, dialog);
+    launcher.setAttribute("aria-label", `Reading theme: ${current ? byId.get(current).name : "Original"}`);
+    launcher.addEventListener("click", () => {
+      dialog.showModal();
+      (radios.get(current) || reset).focus();
+    });
+    dialog.addEventListener("close", () => launcher.focus());
+    updateLinks();
+    // Lesson engines can create course navigation after this initializer.
+    new MutationObserver(records => {
+      for (const record of records) {
+        if (record.type === "attributes") updateLink(record.target);
+        for (const node of record.addedNodes) {
+          if (node.nodeType !== Node.ELEMENT_NODE) continue;
+          if (node.matches("a[href]")) updateLink(node);
+          node.querySelectorAll("a[href]").forEach(updateLink);
+        }
+      }
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
+    document.addEventListener("click", event => {
+      const anchor = event.target.closest?.("a[href]");
+      if (anchor) updateLink(anchor);
+    }, true);
+    window.addEventListener("popstate", () => {
+      const id = new URL(location.href).searchParams.get("theme");
+      apply(byId.has(id) ? id : null, { updateURL: false });
+    });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
+})();
+</script>
+<!-- reading-themes:end -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collapsing sums: the sum of squares and the sum of cubes</title>
+<meta name="description" content="Telescoping from first intuition, then complete proofs of the sum of squares and sum of cubes formulas, with three independent checks on each.">
+<link rel="stylesheet" href="../../../tools/lesson.css">
+<style>:root{--folio-title:"collapsing sums"}</style>
+<style>
+/* page-specific: the telescoping collapse demo */
+/* the written-out sum */
+.chain{
+  font-family:var(--mono);font-size:16px;background:var(--card);border:1px solid var(--line);
+  border-radius:7px;padding:16px 18px;margin:0;
+}
+.chain ol{list-style:none;margin:0;padding:0;max-width:none;display:grid;gap:0}
+.chain li{padding:1px 0;transition:opacity .28s ease,color .28s ease;margin:0}
+.chain .sgn{display:inline-block;width:1.4em;color:var(--muted)}
+.chain .pos{color:var(--green)}
+.chain .neg{color:var(--red)}
+.chain .lbl{float:right;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.chain .cut{font-size:12px;color:var(--muted);padding-left:1.4em}
+.chain[data-collapsed="true"] .inner{opacity:.18;text-decoration:line-through}
+.chain[data-collapsed="true"] .keep{background:var(--gold-soft);border-radius:3px;font-weight:700}
+.chain[data-collapsed="true"] .cut{color:var(--ink-2)}
+.chain-out{font-family:var(--mono);font-size:16px;margin:12px 0 0;color:var(--ink)}
+.chain-out b{color:var(--green)}
+@media (max-width:560px){
+.chain{font-size:14px}
+}
+</style>
+<style id="reading-theme-tints">
+/* The reading-theme injector maps blue/red/green soft tints but not gold or
+   lilac. This page highlights table cells, figure bands and legend swatches
+   with gold, so those cells got a background from the authored palette while
+   their text came from the reading theme: invisible in both directions.
+   Same selector and importance as the injected block, later in the document,
+   so this wins the cascade tie. */
+:root[data-reading-theme]{
+  --gold: var(--rt-accent) !important;
+  --lilac: var(--rt-accent) !important;
+  --gold-soft: color-mix(in srgb, var(--rt-accent) 18%, var(--rt-panel)) !important;
+  --gold-soft-ink: var(--rt-ink) !important;
+  --link: var(--rt-blue) !important;
+  --band: color-mix(in srgb, var(--rt-accent) 14%, var(--rt-panel)) !important;
+  --accent-soft: color-mix(in srgb, var(--rt-accent) 14%, var(--rt-panel)) !important;
+  --gold-soft-ink: var(--rt-ink) !important;
+  --link: var(--rt-blue) !important;
+  --band: color-mix(in srgb, var(--rt-accent) 14%, var(--rt-panel)) !important;
+  --accent-soft: color-mix(in srgb, var(--rt-accent) 14%, var(--rt-panel)) !important;
+  --lilac-soft: color-mix(in srgb, var(--rt-accent) 14%, var(--rt-panel)) !important;
+}
+</style>
+</head>
+<body class="has-rail">
+<div class="progress" id="progress" aria-hidden="true"></div>
+<a class="skip" href="#engine">Skip to the mechanism</a>
+<main>
+
+<header class="top">
+  <div class="scheme" role="group" aria-label="Colour scheme, independent of the reading palette">
+    <span class="lbl" aria-hidden="true">Theme</span>
+    <button type="button" data-scheme="auto" aria-pressed="true">Auto</button>
+    <button type="button" data-scheme="light" aria-pressed="false">Light</button>
+    <button type="button" data-scheme="dark" aria-pressed="false">Dark</button>
+  </div>
+  <p class="kicker">Kai Mori · discrete maths · 45 minutes</p>
+  <h1>Collapsing sums</h1>
+  <p class="standfirst">Two formulas you are expected to know, proved from nothing, using one trick: telescoping. By the end you should be able to derive both on a whiteboard without remembering the answer first.</p>
+  <p class="small" style="color:var(--muted)">A local file, generated by an agent and checked by scripts, not a textbook. Every number on this page has a check you can run (<span class="mono">verify.py</span> in this folder), and every proof has a two-line version you can do in your head. When something looks wrong, distrust the page and redo the step: that habit will outlive this lesson.</p>
+  <nav class="toc stuck" id="toc" aria-label="Section index">
+    <a href="#statement">01 claims</a><a href="#engine">02 mechanism</a><a href="#staircase">03 tool</a><a href="#squares">04 squares</a><a href="#cubes">05 cubes</a><a href="#shape">06 shape</a><a href="#invent">07 invent</a><a href="#code">08 code</a><a href="#checklist">09 checklist</a><a href="#next">10 practice</a>
+  </nav>
+</header>
+
+<nav class="rail" aria-label="Section index">
+  <p class="rail-h">Sections</p>
+  <ol>
+    <li><a href="#statement">01 · claims</a></li>
+    <li><a href="#engine">02 · mechanism</a></li>
+    <li><a href="#staircase">03 · the tool</a></li>
+    <li><a href="#squares">04 · squares</a></li>
+    <li><a href="#cubes">05 · cubes</a></li>
+    <li><a href="#shape">06 · shape rule</a></li>
+    <li><a href="#invent">07 · inventing</a></li>
+    <li><a href="#code">08 · code patterns</a></li>
+    <li><a href="#checklist">09 · checklist</a></li>
+    <li><a href="#next">10 · practice</a></li>
+  </ol>
+</nav>
+
+<section id="statement">
+  <span class="num">01 — the two claims</span>
+  <h2>What has to be proved</h2>
+  <p class="dropcap">One piece of notation, and it is a for-loop written in maths. Σ (k = 1 … n) a<sub>k</sub> means: set a running total to zero, then for <span class="mono">k = 1, 2, 3, …, n</span> add <span class="mono">a<sub>k</sub></span> to it.</p>
+  <pre class="eq">total = 0
+for k in range(1, n + 1):   # k = 1, 2, …, n
+    total += a[k]           # a<sub>k</sub> = the k-th thing you are adding</pre>
+  <p>In a textbook, and in a GATE paper, the same thing is written as one line with the limits hung above and below the Σ:</p>
+  <div class="eq eq-center"><span class="sum"><span class="top">n</span><span class="op">Σ</span><span class="bot">k=1</span></span> <span class="mono">a<sub>k</sub></span> &nbsp;=&nbsp; <span class="mono">a<sub>1</sub> + a<sub>2</sub> + … + a<sub>n</sub></span></div>
+  <p>The <span class="mono">n</span> on top is where the counter stops (included), the <span class="mono">k = 1</span> underneath is where it starts, and the <span class="mono">a<sub>k</sub></span> is the thing at step <span class="mono">k</span>. So Σ (k = 1 … 4) k² is <span class="mono">1² + 2² + 3² + 4² = 30</span>: substitute <span class="mono">k = 1, 2, 3, 4</span> and add.</p>
+  <p>The part that trips people: <span class="mono">k</span> is not a variable, it is the loop counter. Σ (k = 1 … 4) k² and Σ (i = 1 … 4) i² are the same number, 30. Rename it freely; it does not exist outside the sum.</p>
+  <p>Those two claims, and nothing else, are the whole job:</p>
+  <div class="claim">
+    <span class="tag t-blue">claim 1 · squares</span>
+    <div class="eq">1² + 2² + … + n²  =  n(n+1)(2n+1) / 6</div>
+    <span class="tag t-gold">claim 2 · cubes</span>
+    <div class="eq">1³ + 2³ + … + n³  =  [ n(n+1)/2 ]²</div>
+  </div>
+  <p>Why bother with a closed form? The loop does about <span class="mono">2n</span> operations; the formula costs a handful and is exact for every <span class="mono">n</span>. And in an interview, "I know it" is worth less than "here is why it is true", because the second one survives a follow-up question.</p>
+  <p class="sidenote">Notice the shape of the two answers before we start. Claim 1 is a cubic in <span class="mono">n</span> divided by 6. Claim 2 is a perfect square. Those two shapes are clues, and by the end you should be able to say where each comes from.</p>
+</section>
+
+<section id="engine">
+  <span class="num">02 — the mechanism</span>
+  <h2>Telescoping, from the ground up</h2>
+  <p>Here is the whole idea in one sentence: <strong>if you can write each term as the difference of two consecutive values of some function, almost everything cancels.</strong></p>
+  <p>Take the simplest example. Let <span class="mono">f(k) = k²</span>, and add the differences <span class="mono">f(k+1) − f(k)</span> for <span class="mono">k = 1 … 4</span>. Write the sum out the way you would on paper:</p>
+  <figure>
+    <div class="chain" id="chain" data-collapsed="false">
+      <ol>
+        <li class="keep neg"><span class="sgn">−</span>f(1)</li>
+        <li class="inner pos"><span class="sgn">+</span>f(2)</li>
+        <li class="inner neg"><span class="sgn">−</span>f(2)</li>
+        <li class="inner pos"><span class="sgn">+</span>f(3)</li>
+        <li class="inner neg"><span class="sgn">−</span>f(3)</li>
+        <li class="inner pos"><span class="sgn">+</span>f(4)</li>
+        <li class="inner neg"><span class="sgn">−</span>f(4)</li>
+        <li class="keep pos"><span class="sgn">+</span>f(5)</li>
+      </ol>
+      <p class="chain-out" id="chainout">Every interior value appears once as <b>+</b> and once as <b>−</b>. Press collapse to cross them out.</p>
+    </div>
+    <p class="ctl" style="margin-top:12px">
+      <button type="button" id="collapse" aria-pressed="false" aria-controls="chain">Collapse the sum</button>
+      <span class="small">or read the crossed-out version below</span>
+    </p>
+    <figcaption>The sum <span class="mono">Σ (k = 1 … 4) [f(k+1) − f(k)]</span> written out term by term. Each interior value of <span class="mono">f</span> is added once and subtracted once, so only the first and last values survive. With <span class="mono">f(k)=k²</span> the answer is <span class="mono">25 − 1 = 24</span>.</figcaption>
+  </figure>
+  <p>Formally, that observation is the entire telescoping theorem:</p>
+  <div class="claim">
+    <span class="tag t-green">telescoping identity</span>
+    <div class="eq">Σ (k = 1 … n) [ f(k+1) − f(k) ] = f(n+1) − f(1)</div>
+    <span class="note">Everything in the middle cancels. Only the <em>last</em> value and the <em>first</em> value remain.</span>
+  </div>
+  <p>Where the name comes from: a telescope is a tube of sliding segments. Push it closed and only the two ends — eyepiece and objective — are still sticking out. The sum does the same thing.</p>
+
+  <h3>What makes it work, and what breaks it</h3>
+  <ul>
+    <li><strong>The neighbours must be the same function.</strong> <span class="mono">+f(2)</span> kills <span class="mono">−f(2)</span> only because it is literally the same quantity. <span class="mono">+g(2)</span> would cancel nothing.</li>
+    <li><strong>The arguments must be consecutive.</strong> <span class="mono">f(k+1) − f(k)</span> steps by one. If half the sum steps by one and half by two, nothing lines up.</li>
+    <li><strong>The number of terms can be huge.</strong> That is the payoff: 10⁶ terms collapse in one line, because the work is in finding <span class="mono">f</span>, not in adding.</li>
+    <li><strong>It reverses the problem.</strong> Instead of adding, you ask: <em>what function has my term as its difference?</em> That is the discrete version of "what function has this as its derivative", and it is the question an antiderivative answers.</li>
+  </ul>
+
+  <h3>The one useful arithmetic check</h3>
+  <p>For <span class="mono">f(k) = k²</span> we can see the collapse twice, and both must agree. By the theorem the sum is <span class="mono">f(5) − f(1) = 25 − 1 = 24</span>. Directly, since <span class="mono">(k+1)² − k² = 2k + 1</span>, the terms are <span class="mono">3, 5, 7, 9</span>, which add to <span class="mono">24</span>. Same number, two routes. Always do this on a new telescoping sum: expand one term, compute the endpoints, check they match.</p>
+</section>
+
+<section id="staircase">
+  <span class="num">03 — the tool</span>
+  <h2>The sum of the first n numbers, the one tool the squares proof needs</h2>
+  <p>The squares proof needs the sum of the numbers <span class="mono">1 + 2 + … + n</span> as a known quantity, so build it now. The classic picture: stack columns of 1, 2, 3, 4, 5 counters, then drop a second, upside-down copy alongside. The two staircases fit together into one rectangle.</p>
+  <figure>
+    <div class="grid2">
+      <svg id="fig-staircase" viewBox="0 0 136 132" role="img" aria-labelledby="stair-t stair-d" width="300">
+        <title id="stair-t">A staircase of 1+2+3+4+5 squares inside a 5 by 6 rectangle</title>
+        <desc id="stair-d">Five columns of unit cells, filled from the bottom with one, two, three, four and five blue cells left to right. The cells above each column are the upside-down copy: five, four, three, two and one. Together they fill a rectangle five cells wide and six cells tall, so two staircases equal thirty.</desc>
+        <g transform="translate(26,6)">
+          <rect x="0" y="0" width="80" height="96" fill="var(--blue-soft)"/>
+          <g fill="var(--blue)">
+            <rect x="0" y="80" width="16" height="16"/>
+            <rect x="16" y="80" width="16" height="16"/><rect x="16" y="64" width="16" height="16"/>
+            <rect x="32" y="80" width="16" height="16"/><rect x="32" y="64" width="16" height="16"/><rect x="32" y="48" width="16" height="16"/>
+            <rect x="48" y="80" width="16" height="16"/><rect x="48" y="64" width="16" height="16"/><rect x="48" y="48" width="16" height="16"/><rect x="48" y="32" width="16" height="16"/>
+            <rect x="64" y="80" width="16" height="16"/><rect x="64" y="64" width="16" height="16"/><rect x="64" y="48" width="16" height="16"/><rect x="64" y="32" width="16" height="16"/><rect x="64" y="16" width="16" height="16"/>
+          </g>
+          <g stroke="var(--rule)" stroke-width=".6" opacity=".5" fill="none">
+            <line x1="16" y1="0" x2="16" y2="96"/><line x1="32" y1="0" x2="32" y2="96"/><line x1="48" y1="0" x2="48" y2="96"/><line x1="64" y1="0" x2="64" y2="96"/>
+            <line x1="0" y1="16" x2="80" y2="16"/><line x1="0" y1="32" x2="80" y2="32"/><line x1="0" y1="48" x2="80" y2="48"/><line x1="0" y1="64" x2="80" y2="64"/><line x1="0" y1="80" x2="80" y2="80"/>
+          </g>
+          <rect x="0" y="0" width="80" height="96" fill="none" stroke="var(--rule)" stroke-width="1"/>
+        </g>
+        <text x="66" y="120" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--muted)">5 wide</text>
+        <text x="14" y="54" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--muted)" transform="rotate(-90 14 54)">6 tall</text>
+      </svg>
+      <div>
+        <ul class="legend">
+          <li><span class="sw" style="background:var(--blue)"></span> your staircase, 1+2+3+4+5 = 15</li>
+          <li><span class="sw" style="background:var(--blue-soft);border-color:var(--line)"></span> the upside-down copy, the same 15 again</li>
+        </ul>
+        <p class="small" style="margin-top:10px">Two copies of the staircase make a rectangle that is <span class="mono">n</span> wide and <span class="mono">n+1</span> tall. Its area is <span class="mono">n(n+1)</span>, so one staircase is half of that.</p>
+      </div>
+    </div>
+    <figcaption>The area argument for <span class="mono">Σ (k = 1 … n) k</span>. It is exact, not illustrative: the pale region is precisely the staircase rotated 180°, because column <span class="mono">j</span> of the rectangle holds <span class="mono">j</span> blue and <span class="mono">6−j</span> pale cells, and <span class="mono">j + (6−j) = 6</span> for every column.</figcaption>
+  </figure>
+  <div class="claim">
+    <span class="tag t-blue">sum of the numbers</span>
+    <div class="eq">Σ (k = 1 … n) k = n(n+1)/2</div>
+  </div>
+  <p>Same answer by telescoping, which is worth seeing because it is the machine you will use for the other two. Set <span class="mono">f(k) = k²</span>. Then <span class="mono">(k+1)² − k² = 2k + 1</span>, so summing over <span class="mono">k = 1…n</span> gives</p>
+  <div class="eq">
+    (n+1)² − 1 = Σ (2k + 1) = 2·Σk + n
+    <span class="note">left side is the telescoped endpoints; right side splits into the thing we want plus a constant</span>
+  </div>
+  <p>Solve for the sum <span class="mono">Σ (k = 1 … n) k</span>: it is <span class="mono">[(n+1)² − 1 − n] / 2 = [n² + n] / 2</span>. Two routes, one answer. Keep <span class="mono">T<sub>n</sub> = n(n+1)/2</span> in your head from here — section 5 leans on it heavily.</p>
+</section>
+
+<section id="squares">
+  <span class="num">04 — claim 1</span>
+  <h2>Sum of squares, proved</h2>
+  <p>We want a function whose consecutive difference produces <span class="mono">k²</span>. Squares are degree 2, and differences drop the degree by one, so the function we need is one degree up: a <strong>cube</strong>. That single sentence is the whole idea of the proof. Write the difference of consecutive cubes:</p>
+  <div class="eq">
+    (k+1)³ − k³ = 3k² + 3k + 1
+    <span class="note">expand (k+1)³ = k³ + 3k² + 3k + 1, then the k³ cancels</span>
+  </div>
+  <p>The left side is now a consecutive difference of one function, so it telescopes. Sum both sides from <span class="mono">k = 1</span> to <span class="mono">n</span>:</p>
+  <div class="eq">
+    Σ (k = 1 … n) [(k+1)³ − k³] = (n+1)³ − 1
+    <span class="note">telescoping: last value minus first value, f(n+1) − f(1) with f(k)=k³</span>
+  </div>
+  <div class="eq">
+    (n+1)³ − 1 = 3·Σ (k = 1 … n) k² + 3·Σ (k = 1 … n) k + n
+    <span class="note">the same sum, computed from the expanded right-hand side; the sum of k from section 3 is the tool</span>
+  </div>
+  <p>Now it is algebra, and every line is checkable. Let <span class="mono">S₂ = Σ (k = 1 … n) k²</span>.</p>
+  <div class="eq">
+    3·S₂ = (n+1)³ − 1 − n − 3·n(n+1)/2<br>
+    <span class="note">→ move the two known pieces across</span>
+    (n+1)³ − 1 − n = n³ + 3n² + 3n + <b>1</b> − <b>1</b> − n = n³ + 3n² + 2n<br>
+    = <b>n(n+1)(n+2)</b><br>
+    <span class="note">the messy part collapses into a neat product — this is not a coincidence, and it is the step most people fumble</span>
+    3·S₂ = n(n+1)(n+2) − 3n(n+1)/2<br>
+    = n(n+1)·[ (n+2) − 3/2 ] = n(n+1)·(2n+1)/2
+  </div>
+  <p>Divide by 3 and the claim falls out:</p>
+  <div class="claim">
+    <span class="tag t-green">proved</span>
+    <div class="eq">Σ (k = 1 … n) k² = n(n+1)(2n+1) / 6</div>
+  </div>
+  <span class="end-tick" aria-hidden="true"></span>
+
+  <h3>Three checks, before you trust it</h3>
+  <div class="panel">
+    <div class="ctl">
+      <label for="n2">Check at n =</label>
+      <input type="number" id="n2" value="6" min="1" max="2000" step="1" inputmode="numeric">
+      <input type="range" id="n2r" min="1" max="200" value="6" aria-label="Choose n with a slider">
+      <button type="button" id="run2">Compute</button>
+    </div>
+    <div class="readout" id="out2" role="status" aria-live="polite">
+      <span id="row-loop">adding 1² … 6² by hand gives 91</span><br>
+      <span id="row-formula">the formula 6·7·13/6 gives 91</span><br>
+      <span id="row-verdict" class="ok">they agree</span>
+    </div>
+  </div>
+  <ol>
+    <li><strong>Small cases.</strong> <span class="mono">n=1 → 1</span>, <span class="mono">n=2 → 5</span>, <span class="mono">n=3 → 14</span>. All three are easy to do in your head, and all three are small enough to be certain about.</li>
+    <li><strong>The difference test.</strong> <span class="mono">S₂(n) − S₂(n−1)</span> must give back <span class="mono">n²</span>. Do it: <span class="mono">n(n+1)(2n+1)/6 − (n−1)n(2n−1)/6 = n[ (n+1)(2n+1) − (n−1)(2n−1) ]/6 = n[ (2n²+3n+1) − (2n²−3n+1) ]/6 = n·6n/6 = n²</span>. The formula reproduces its own terms, which is the strongest cheap check available.</li>
+    <li><strong>The leading term.</strong> For large <span class="mono">n</span>, <span class="mono">n(n+1)(2n+1)/6 ≈ 2n³/6 = n³/3</span>. The sum of <span class="mono">n</span> terms of size up to <span class="mono">n²</span> should be on the order of <span class="mono">n³</span>, and the coefficient is the <span class="mono">1/3</span> that <span class="mono">∫x²dx = x³/3</span> predicts. If your formula has leading term <span class="mono">n²</span> or <span class="mono">n⁴</span>, it is wrong.</li>
+  </ol>
+</section>
+
+<section id="cubes">
+  <span class="num">05 — claim 2</span>
+  <h2>Sum of cubes, proved</h2>
+  <p>Two routes. The second one is the one to remember, but take the first because it shows the machine still works.</p>
+
+  <h3>Route A: go up to fourth powers</h3>
+  <p>Same trick one degree higher. <span class="mono">(k+1)⁴ − k⁴ = 4k³ + 6k² + 4k + 1</span>, so summing gives <span class="mono">(n+1)⁴ − 1 = 4·Σ (k = 1 … n) k³ + 6·Σ (k = 1 … n) k² + 4·Σ (k = 1 … n) k + n</span>. Everything except the first of those sums is already known, so it is forced. That is the general pattern: <em>each sum is obtained from the one-degree-higher telescoping identity and all the smaller sums.</em> This is how every power-sum formula is derived, one rung at a time.</p>
+  <p>It works, but it is a lot of expanding. There is a cleaner identity hiding here.</p>
+
+  <h3>Route B: the triangular numbers</h3>
+  <p>Define <span class="mono">T<sub>k</sub> = 1 + 2 + … + k = k(k+1)/2</span>, the <span class="mono">k</span>-th triangular number. Two facts about neighbours, both one line of algebra:</p>
+  <div class="eq">
+    T<sub>k</sub> − T<sub>k−1</sub> = k
+    <span class="note">consecutive triangular numbers differ by the next number</span>
+    T<sub>k</sub> + T<sub>k−1</sub> = k(k+1)/2 + k(k−1)/2 = k·(2k)/2 = k²
+    <span class="note">consecutive triangular numbers add to a square</span>
+  </div>
+  <p>Multiply the two equalities and apply the difference of two squares to the left side. What comes out is a cube:</p>
+  <div class="eq">
+    T<sub>k</sub>² − T<sub>k−1</sub>² = (T<sub>k</sub> − T<sub>k−1</sub>)(T<sub>k</sub> + T<sub>k−1</sub>) = k · k² = <b>k³</b>
+  </div>
+  <p>That is <span class="mono">k³</span> written as a consecutive difference of one function, <span class="mono">f(k) = T<sub>k</sub>²</span>. So it telescopes, and there is nothing left to compute:</p>
+  <div class="claim">
+    <span class="tag t-gold">proved</span>
+    <div class="eq">Σ (k = 1 … n) k³ = T<sub>n</sub>² − T<sub>0</sub>² = [ n(n+1)/2 ]²<span class="end-tick" aria-hidden="true"></span></div>
+    <span class="note">T₀ = 0, so the lower endpoint contributes nothing</span>
+  </div>
+  <p>Now the shape of the answer is explained. It is a perfect square because the telescoping function was a square, not because squares are somehow natural for cubes.</p>
+
+  <figure>
+    <div class="grid2">
+      <svg id="fig-nested" viewBox="0 0 262 292" role="img" aria-labelledby="nest-t nest-d" width="330">
+        <title id="nest-t">Nested squares of side 1, 3, 6 and 10; each band between them has the area of a cube</title>
+        <desc id="nest-d">Four squares sharing a bottom-left corner with side lengths one, three, six and ten. Each ring between one square and the next is drawn in its own colour. The rings have areas 1, 8, 27 and 64, which are the cubes of one to four, and the outermost square has area 100.</desc>
+        <g transform="translate(22,28)">
+          <rect x="0" y="0" width="220" height="220" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.2"/>
+          <rect x="0" y="88" width="132" height="132" fill="var(--lilac-soft)" stroke="var(--lilac)" stroke-width="1.2"/>
+          <rect x="0" y="154" width="66" height="66" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.2"/>
+          <rect x="0" y="198" width="22" height="22" fill="var(--blue)" stroke="var(--blue)" stroke-width="1.2"/>
+          <g font-family="var(--mono)" fill="var(--ink)" font-size="14" font-weight="700">
+            <text x="196" y="130" text-anchor="end">64</text>
+            <text x="112" y="176" text-anchor="end">27</text>
+            <text x="52" y="196" text-anchor="end">8</text>
+          </g>
+          <g font-family="var(--mono)" fill="var(--muted)" font-size="11">
+            <text x="4" y="252">side T₄ = 10</text>
+            <text x="0" y="-10">outer area 100 = 1³ + 2³ + 3³ + 4³</text>
+          </g>
+        </g>
+      </svg>
+      <div>
+        <ul class="legend">
+          <li><span class="sw" style="background:var(--gold-soft);border-color:var(--gold)"></span>band 4: 100 − 36 = <span class="mono">64 = 4³</span></li>
+          <li><span class="sw" style="background:var(--lilac-soft);border-color:var(--lilac)"></span>band 3: 36 − 9 = <span class="mono">27 = 3³</span></li>
+          <li><span class="sw" style="background:var(--green-soft);border-color:var(--green)"></span>band 2: 9 − 1 = <span class="mono">8 = 2³</span></li>
+          <li><span class="sw" style="background:var(--blue)"></span>band 1: the corner square <span class="mono">= 1 = 1³</span></li>
+        </ul>
+        <p class="small" style="margin-top:10px">Each band is <span class="mono">T<sub>k</sub>² − T<sub>k−1</sub>²</span>: the difference of consecutive squares of triangular numbers. The picture is the algebra, drawn.</p>
+      </div>
+    </div>
+    <figcaption>Squares with sides <span class="mono">T₁ = 1</span>, <span class="mono">T₂ = 3</span>, <span class="mono">T₃ = 6</span>, <span class="mono">T₄ = 10</span>, all sharing one corner. Adding the bands gives <span class="mono">1 + 8 + 27 + 64 = 100 = 10²</span>, so the total is the area of the last square. This is why the answer is a square.</figcaption>
+  </figure>
+
+  <h3>The same three checks</h3>
+  <div class="panel">
+    <div class="ctl">
+      <label for="n3">Check at n =</label>
+      <input type="number" id="n3" value="5" min="1" max="2000" step="1" inputmode="numeric">
+      <input type="range" id="n3r" min="1" max="200" value="5" aria-label="Choose n with a slider">
+      <button type="button" id="run3">Compute</button>
+    </div>
+    <div class="readout" id="out3" role="status" aria-live="polite">
+      <span id="row3-loop">adding 1³ … 5³ by hand gives 225</span><br>
+      <span id="row3-formula">the formula [5·6/2]² gives 225</span><br>
+      <span id="row3-verdict" class="ok">they agree</span>
+    </div>
+  </div>
+  <ol>
+    <li><strong>Small cases.</strong> <span class="mono">n=1 → 1</span>, <span class="mono">n=2 → 9</span>, <span class="mono">n=3 → 36</span>, <span class="mono">n=4 → 100</span>. Note <span class="mono">9, 36, 100</span> are <span class="mono">3², 6², 10²</span> — squares of triangular numbers, exactly as the proof predicts.</li>
+    <li><strong>The difference test.</strong> <span class="mono">T<sub>n</sub>² − T<sub>n−1</sub>² = n³</span> is not a check here, it is the proof. If you only remember one line of this section, remember that one.</li>
+    <li><strong>The leading term.</strong> <span class="mono">[n(n+1)/2]² ≈ n⁴/4</span>, and <span class="mono">∫x³dx = x⁴/4</span>. The sum of <span class="mono">n</span> terms of size up to <span class="mono">n³</span> is on the order of <span class="mono">n⁴</span>, so the degree is right and the constant is right. Two independent confirmations in one line.</li>
+  </ol>
+</section>
+
+<section id="shape">
+  <span class="num">06 — the shape rule</span>
+  <h2>Every power sum has the same shape</h2>
+  <p>Expand the two answers you just proved, highest power first:</p>
+  <div class="eq">
+    n(n+1)(2n+1)/6 = n<sup>3</sup>/3 + n<sup>2</sup>/2 + n/6<br>
+    [n(n+1)/2]<sup>2</sup> = n<sup>4</sup>/4 + n<sup>3</sup>/2 + n<sup>2</sup>/4
+    <span class="note">multiply the products out — nothing new is being claimed here</span>
+  </div>
+  <p>Read only the first term of each: <span class="mono">n³/3</span> and <span class="mono">n⁴/4</span>. In both, the denominator equals the degree of the answer, and the degree is one more than the degree of the terms. Two questions hide in that observation — why one more degree, and why that exact denominator — and one line about differences answers both.</p>
+  <div class="wrap" tabindex="0" role="region" aria-label="Four power sums and their leading terms, scrollable">
+    <table>
+      <caption>The same rule at four sizes. The degree of the answer is always one more than the degree of the terms, and the leading coefficient is always one over that new degree.</caption>
+      <thead>
+        <tr><th scope="col">terms you add</th><th scope="col">degree</th><th scope="col">running total</th><th scope="col">leading term</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="hi">1, 1, 1, 1, …</td><td>0</td><td>n</td><td>n</td></tr>
+        <tr><td class="hi">1, 2, 3, 4, …</td><td>1</td><td>n(n+1)/2</td><td>n²/2</td></tr>
+        <tr><td class="hi">1, 4, 9, 16, …</td><td>2</td><td>n(n+1)(2n+1)/6</td><td>n³/3</td></tr>
+        <tr><td class="hi">1, 8, 27, 64, …</td><td>3</td><td>[n(n+1)/2]²</td><td>n⁴/4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+  <svg id="fig-stack" viewBox="0 0 560 230" role="img" aria-labelledby="fig-stack-t fig-stack-d" data-probe="stack">
+    <title id="fig-stack-t">The running total of squares hugs the cube curve</title>
+    <desc id="fig-stack-d">Bars show S2(n) for n = 1 to 10: 1, 5, 14, 30, 55, 91, 140, 204, 285, 385. The dashed curve is n cubed over 3. Each bar sits close to the curve, and the match improves as n grows, which is what the shape rule claims.</desc>
+    <line x1="4" y1="190" x2="556" y2="190" stroke="var(--rule)" stroke-width="1"/>
+    <rect x="8" y="189.6" width="34" height="0.4" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1"/><text x="25" y="184" font-size="10" text-anchor="middle" fill="var(--muted)">1</text><rect x="60" y="188.1" width="34" height="1.9" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1"/><text x="77" y="184" font-size="10" text-anchor="middle" fill="var(--muted)">2</text><rect x="112" y="184.5" width="34" height="5.5" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1"/><text x="129" y="184" font-size="10" text-anchor="middle" fill="var(--muted)">3</text><rect x="164" y="178.3" width="34" height="11.7" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1"/><text x="181" y="184" font-size="10" text-anchor="middle" fill="var(--muted)">4</text><rect x="216" y="168.6" width="34" height="21.4" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1"/><text x="233" y="184" font-size="10" text-anchor="middle" fill="var(--muted)">5</text><rect x="268" y="154.5" width="34" height="35.5" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1"/><text x="285" y="184" font-size="10" text-anchor="middle" fill="var(--muted)">6</text><rect x="320" y="135.5" width="34" height="54.5" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1"/><text x="337" y="184" font-size="10" text-anchor="middle" fill="var(--muted)">7</text><rect x="372" y="110.5" width="34" height="79.5" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1"/><text x="389" y="184" font-size="10" text-anchor="middle" fill="var(--muted)">8</text><rect x="424" y="79.0" width="34" height="111.0" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1"/><text x="441" y="184" font-size="10" text-anchor="middle" fill="var(--muted)">9</text><rect x="476" y="40.0" width="34" height="150.0" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1"/><text x="493" y="184" font-size="10" text-anchor="middle" fill="var(--muted)">10</text>
+    <polyline points="25.0,189.9 77.0,189.0 129.0,186.5 181.0,181.7 233.0,173.8 285.0,161.9 337.0,145.5 389.0,123.5 441.0,95.3 493.0,60.1" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>
+    <circle cx="25.0" cy="189.9" r="3" fill="var(--accent)"/> <circle cx="77.0" cy="189.0" r="3" fill="var(--accent)"/> <circle cx="129.0" cy="186.5" r="3" fill="var(--accent)"/> <circle cx="181.0" cy="181.7" r="3" fill="var(--accent)"/> <circle cx="233.0" cy="173.8" r="3" fill="var(--accent)"/> <circle cx="285.0" cy="161.9" r="3" fill="var(--accent)"/> <circle cx="337.0" cy="145.5" r="3" fill="var(--accent)"/> <circle cx="389.0" cy="123.5" r="3" fill="var(--accent)"/> <circle cx="441.0" cy="95.3" r="3" fill="var(--accent)"/> <circle cx="493.0" cy="60.1" r="3" fill="var(--accent)"/>
+  </svg>
+  <figcaption>Bars: the running total S<sub>2</sub>(n). Dashed: n<sup>3</sup>/3, the leading term the shape rule demands. The bars hug the curve, and the hug tightens as n grows. <button type="button" id="stack-play" aria-label="Draw the bars one by one">Replay the growth</button> <span id="stack-note" role="status" aria-live="polite">at n = 10: S2 = 385, n3/3 = 333.3, ratio 1.16 and falling toward 1</span></figcaption>
+</figure>
+  <p>Read the last column: <span class="mono">n</span>, <span class="mono">n²/2</span>, <span class="mono">n³/3</span>, <span class="mono">n⁴/4</span>. The denominators 1, 2, 3, 4 are the degree of the answer. That is not a pattern someone noticed and wrote down — the next paragraph says exactly where it comes from.</p>
+
+  <h3>The difference law, on numbers first</h3>
+  <p>Everything follows from one line, and it is a line about <em>differences</em>, not sums. Step a power up by one and subtract; do it for three degrees and look at what survives:</p>
+  <div class="eq">
+    (n+1)² − n² = <b>2</b>·n + 1<br>
+    (n+1)³ − n³ = <b>3</b>·n² + 3n + 1<br>
+    (n+1)⁴ − n⁴ = <b>4</b>·n³ + 6n² + 4n + 1
+    <span class="note">expand, then the top power cancels. What survives starts with (old degree) × n^(old degree − 1).</span>
+  </div>
+  <p>The bold coefficient is the <strong>difference law</strong>: the difference of <span class="mono">a·n<sup>d</sup></span> begins with <span class="mono">a·d·n<sup>d−1</sup></span>, lower-degree terms after it. Two effects, both exact — the degree drops by one, and the leading coefficient gets multiplied by the degree it just left. It is the discrete twin of <span class="mono">d/dx x<sup>d</sup> = d·x<sup>d−1</sup></span>.</p>
+
+  <h3>Now pin the running total down with it</h3>
+  <p>Let <span class="mono">F(n)</span> be the running total of <span class="mono">n<sup>k</sup></span> — for <span class="mono">k = 2</span> that is the <span class="mono">S₂</span> of section 4. Two facts about <span class="mono">F</span>:</p>
+  <ul>
+    <li>Its difference is the term itself: <span class="mono">F(n) − F(n−1) = n<sup>k</sup></span> — degree <span class="mono">k</span>, leading coefficient 1. (The law works backwards too: <span class="mono">n<sup>d</sup> − (n−1)<sup>d</sup></span> also begins <span class="mono">d·n<sup>d−1</sup></span>.)</li>
+    <li><span class="mono">F</span> is a polynomial — section 4 built one — so write its top as <span class="mono">a·n<sup>d</sup></span>. By the law, its difference begins <span class="mono">a·d·n<sup>d−1</sup></span>.</li>
+  </ul>
+  <p>Both facts describe the same difference, so the leading parts must be equal: <span class="mono">a·d·n<sup>d−1</sup> = 1·n<sup>k</sup></span>. That is two equations in two unknowns — <span class="mono">d − 1 = k</span> and <span class="mono">a·d = 1</span> — and they solve to <span class="mono">d = k+1</span>, <span class="mono">a = 1/(k+1)</span>. No estimating: the degree and the denominator are forced.</p>
+  <p>Check against the expansions at the top of this section: <span class="mono">k = 2</span> demands leading term <span class="mono">n³/3</span>, <span class="mono">k = 3</span> demands <span class="mono">n⁴/4</span> — exactly what sections 4 and 5 produced. The rough version of the argument, <span class="mono">n</span> terms of size about <span class="mono">n<sup>k</sup></span> cannot total more than about <span class="mono">n<sup>k+1</sup></span>, is now a sanity bound rather than the proof.</p>
+  <p>And it is the same sentence as <span class="mono">∫x<sup>k</sup> dx = x<sup>k+1</sup>/(k+1)</span>: integration is the continuous version of summation, and both raise the degree by one and divide by the new degree. The <span class="mono">1/3</span> in the squares formula, and the <span class="mono">1/4</span> hiding inside <span class="mono">[n(n+1)/2]²</span>, are that same <span class="mono">1/(k+1)</span>.</p>
+
+  <h3>What the rule buys you</h3>
+  <ol>
+    <li><strong>A wrong formula usually announces itself.</strong> <span class="mono">Σ (k = 1 … n) k²</span> cannot have leading term <span class="mono">n²</span> or <span class="mono">n⁴</span>. If the highest power is wrong, stop there; no need to test values.</li>
+    <li><strong>It tells you how many equations a fit needs.</strong> A degree-3 answer is pinned down by 4 values, degree 4 by 5. Fitting is not a trick, it is counting.</li>
+    <li><strong>It explains the pretty one.</strong> <span class="mono">Σ (k = 1 … n) k³ = [n(n+1)/2]²</span> is the square of the first sum. Squaring <span class="mono">n²/2</span> gives <span class="mono">n⁴/4</span>, exactly the leading term this rule demands.</li>
+  </ol>
+
+  <h3>Odd and even numbers come out of the same rule</h3>
+  <p>The term is <span class="mono">2k − 1</span>: degree 1, with leading part <span class="mono">2k</span>, so its leading coefficient is 2, not 1. The law divides that coefficient by the new degree: <span class="mono">2/(1+1) = 1</span>, so the total's leading term is <span class="mono">n²</span>. The evens <span class="mono">2k</span> have the same leading part, so the same <span class="mono">n²</span> on top. The rule hands you the top of each answer for free. Look carefully at what it does <em>not</em> hand you:</p>
+  <div class="eq">
+    first n odd numbers:&nbsp; 1 + 3 + 5 + … + (2n−1) = n²<br>
+    <span class="note">the term is 2k−1, degree 1, so the total is degree 2 with leading term n² — and here the leading term is the whole answer</span>
+    first n even numbers:&nbsp; 2 + 4 + 6 + … + 2n = n(n+1) = n² + n<br>
+    <span class="note">same degree, same leading term n², plus one lower-order piece</span>
+  </div>
+  <p>Same shape, different lower-order terms. That is the honest limit of the rule: it gives the degree and the top coefficient, and you still have to find what is left. Getting the exact answer is the telescoping machine's job:</p>
+  <div class="eq">
+    2k − 1 = k² − (k−1)²&nbsp;&nbsp;⇒&nbsp;&nbsp;Σ (k = 1 … n) (2k − 1) = n² − 0 = n²<br>
+    <span class="note">f(k) = k², so the sum collapses to f(n) − f(0)</span>
+    2k = k(k+1) − (k−1)k&nbsp;&nbsp;⇒&nbsp;&nbsp;Σ (k = 1 … n) 2k = n(n+1) − 0 = n(n+1)<br>
+    <span class="note">f(k) = k(k+1), the same collapse one degree up</span>
+  </div>
+  <p>The two answers have to add up to the sum of all the integers, which costs nothing to check:</p>
+  <div class="eq">
+    n² + n(n+1) = n(2n+1) = 1 + 2 + … + 2n<br>
+    <span class="note">at n = 4: 16 + 20 = 36, and 1 + 2 + … + 8 = 36</span>
+  </div>
+  <p class="sidenote">Every odd number is the gap between two consecutive squares. That single sentence is the whole of <span class="mono">Σ (k = 1 … n) (2k − 1) = n²</span>, and it is why the squares stack into one bigger square.</p>
+</section>
+
+<section id="invent">
+  <span class="num">07 — optional</span>
+  <h2>Inventing a formula you cannot guess</h2>
+  <p>The proofs above run forwards: you are handed the answer and shown it is right. Real problems usually run backwards — "find a formula for this sum" — and then there is no answer to be handed. Two tools produce one, and neither needs a flash of insight.</p>
+
+  <h3>Tool 1: the difference table names the degree</h3>
+  <p>Write the running totals in a row. Underneath, write each step — the cell above minus the cell above-left — and place it at the n where the step completes. Repeat on each new row until one stops changing.</p>
+  <div class="wrap" tabindex="0" role="region" aria-label="Difference table for the sum of squares, scrollable">
+    <table>
+      <caption>Differences of the running total for the sum of squares. Each cell in a difference row sits at the n where it is computed: the cell above it minus the cell above-left. Example: at n = 3, 14 − 5 = 9. A dash marks a step whose inputs do not both exist yet, which is why each row starts one column later than the row above.</caption>
+      <thead>
+        <tr><th scope="col">at n =</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">S₂(n)</th><td class="hi">1</td><td class="hi">5</td><td class="hi">14</td><td class="hi">30</td><td class="hi">55</td><td class="hi">91</td></tr>
+        <tr><th scope="row">1st difference</th><td>—</td><td>4</td><td>9</td><td>16</td><td>25</td><td>36</td></tr>
+        <tr><th scope="row">2nd difference</th><td>—</td><td>—</td><td>5</td><td>7</td><td>9</td><td>11</td></tr>
+        <tr><th scope="row">3rd difference</th><td>—</td><td>—</td><td>—</td><td>2</td><td>2</td><td>2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Now every row reads off directly, and each one is a sentence you already own:</p>
+  <ol>
+    <li><strong>The 1st difference is the terms you added.</strong> At n = 2 it reads 4 = 2², at n = 6 it reads 36 = 6². A running total's first difference is always just the term — the difference test from section 4, seen from the other side.</li>
+    <li><strong>The 2nd difference is the odd numbers.</strong> 5, 7, 9, 11 at n = 3 … 6 is <span class="mono">2n − 1</span> — the same odd numbers section 6 showed live in the gaps between consecutive squares.</li>
+    <li><strong>The 3rd difference never changes.</strong> A constant 2 from n = 4 onward. The difference law drops one degree per row, so a constant nonzero 3rd difference means degree exactly 3: a quadratic's would be 0, a quartic's would still be moving.</li>
+  </ol>
+  <p>So the answer is a cubic, <span class="mono">a·n³ + b·n² + c·n + d</span>, with four unknowns.</p>
+
+  <h3>Tool 2: four unknowns, four facts</h3>
+  <p>The four facts are the values of <span class="mono">S₂</span> at <span class="mono">n = 0, 1, 2, 3</span>. The first is immediate — an empty sum is 0 — and it kills <span class="mono">d</span>: <span class="mono">S₂(0) = 0</span> means <span class="mono">d = 0</span>. The other three come from the table's top row:</p>
+  <div class="eq">
+    n = 1:&nbsp;&nbsp; a + b + c = 1<br>
+    n = 2:&nbsp;&nbsp; 8a + 4b + 2c = 5<br>
+    n = 3:&nbsp;&nbsp; 27a + 9b + 3c = 14
+  </div>
+  <p>Three equations, three unknowns. Subtract, one unknown at a time:</p>
+  <div class="eq">
+    (n=2) − (n=1):&nbsp;&nbsp; 7a + 3b + c = 4<br>
+    (n=3) − (n=2):&nbsp;&nbsp; 19a + 5b + c = 9<br>
+    <span class="note">the c terms match, so these two subtract to kill c</span>
+    (19a+5b+c) − (7a+3b+c):&nbsp;&nbsp; 12a + 2b = 5<br>
+    (n=2) − 2×(n=1):&nbsp;&nbsp; 6a + 2b = 3<br>
+    <span class="note">a second c-free line, built to carry the same 2b</span>
+    (12a+2b) − (6a+2b):&nbsp;&nbsp; 6a = 2,&nbsp;&nbsp;so&nbsp;&nbsp; a = 1/3,&nbsp;&nbsp; b = 1/2,&nbsp;&nbsp; c = 1/6
+    <span class="note">back-substitute: 2 + 2b = 3 gives b, then a + b + c = 1 gives c</span>
+    S₂(n) = n³/3 + n²/2 + n/6 = n(2n² + 3n + 1)/6 = <b>n(n+1)(2n+1)/6</b>
+  </div>
+  <p>And the fit is forced, not lucky: two cubics agreeing at <span class="mono">n = 0, 1, 2, 3</span> would differ by a cubic with four roots, and a nonzero cubic has at most three. There is exactly one cubic through those four values.</p>
+  <p>There is a faster route to the hardest coefficient. The table's second row says the first difference of the total is <span class="mono">n²</span>, and the difference law from section 6 says what a difference does to a leading term:</p>
+  <div class="eq">
+    total = a·n³ + …&nbsp;&nbsp;⇒&nbsp;&nbsp;its difference begins with a·3·n²&nbsp;&nbsp;⇒&nbsp;&nbsp;3a = 1&nbsp;&nbsp;⇒&nbsp;&nbsp;a = 1/3
+    <span class="note">the same one-line law as section 6, not a separate rule to memorise</span>
+  </div>
+  <p>Both routes agree, and the product form follows from either: <span class="mono">n³/3 + n²/2 + n/6 = n(2n² + 3n + 1)/6 = n(n+1)(2n+1)/6</span>.</p>
+  <p class="sidenote">A cross-check, not a step you need: apply the difference law three times and the leading coefficient is multiplied by <span class="mono">3 · 2 · 1 = 6</span>, so the constant third difference is <span class="mono">6a</span>. The table says 2, and <span class="mono">6 · (1/3) = 2</span>. That 6 is where the <span class="mono">/6</span> in the formula comes from — but you never had to know that in advance.</p>
+  <p>One honest limit, so the method is not oversold: the table and the fit give you a <em>candidate</em>, not a proof. They tell you what the answer must look like <em>if it is a polynomial of degree 3</em>, and for power sums it always is, but a fit through four values cannot by itself prove the pattern continues for every <span class="mono">n</span>. The proof is the difference test in section 4: check <span class="mono">F(n) − F(n−1) = n²</span> and <span class="mono">F(1) = 1</span>, and the formula is true for all <span class="mono">n</span>.</p>
+  <p>This is still why "just memorise it" is a bad deal. Three small cases plus one line about differences rebuild the formula, and a formula you can rebuild cannot be misremembered into something with the wrong degree.</p>
+</section>
+
+<section id="code">
+  <span class="num">08 — where it shows up</span>
+  <h2>Telescoping is a code pattern too</h2>
+  <p>Telescoping looks like a maths trick. In code it is a working tool, and you will meet it in array problems, prefix sums, difference arrays and range queries, usually without anyone naming it. This section builds the idea from zero, shows why it works, and derives three techniques from it.</p>
+  <p><strong>Add consecutive changes and the intermediate values cancel. Only the overall change survives.</strong> Everything below is that one sentence wearing different clothes.</p>
+
+  <h3>1. Changes versus values</h3>
+  <p>Track a bank balance for five days:</p>
+  <div class="wrap" tabindex="0" role="region" aria-label="Daily balances and the change from the previous day, scrollable">
+    <table>
+      <caption>A week of balances. The change column is what the day added; the balance column is the running total of those changes.</caption>
+      <thead>
+        <tr><th scope="col">day</th><th scope="col">balance</th><th scope="col">change from previous day</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Monday</td><td>₹100</td><td>—</td></tr>
+        <tr><td>Tuesday</td><td>₹120</td><td>+₹20</td></tr>
+        <tr><td>Wednesday</td><td>₹115</td><td>−₹5</td></tr>
+        <tr><td>Thursday</td><td>₹150</td><td>+₹35</td></tr>
+        <tr><td>Friday</td><td>₹180</td><td>+₹30</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Two ways to describe the week. <strong>Approach A:</strong> compare the first and last balances. The overall change is <span class="mono">180 − 100 = 80</span>. <strong>Approach B:</strong> add every daily change: <span class="mono">20 + (−5) + 35 + 30 = 80</span>. Same number. Why?</p>
+  <p>Write each daily change using the balances themselves, then remove the parentheses:</p>
+  <div class="eq">
+    (120−100) + (115−120) + (150−115) + (180−150)<br>
+    = 120 − 100 + 115 − 120 + 150 − 115 + 180 − 150<br>
+    <span class="note">+120 kills −120, +115 kills −115, +150 kills −150. Only 180 − 100 is left.</span>
+  </div>
+  <p>Every intermediate balance appears once with a plus and once with a minus, so all of them disappear. Only the starting and ending balances survive. That cancellation is telescoping.</p>
+  <p>The same argument for any sequence <span class="mono">a₀, a₁, a₂, …, aₙ</span>. Its consecutive changes are <span class="mono">a₁−a₀, a₂−a₁, …, aₙ−aₙ₋₁</span>, and adding them gives</p>
+  <div class="claim">
+    <span class="tag t-green">identity</span>
+    <div class="eq">Σ (i = 1 … n) (aᵢ − aᵢ₋₁) = aₙ − a₀
+    <span class="note">every aᵢ for 1 ≤ i ≤ n−1 appears once as + and once as −, so only the two ends survive</span></div>
+  </div>
+  <p><em>Intuition:</em> walk 3 km forward, 2 km back, 5 km forward. Your displacement is the sum of the movements, and you never needed to remember the intermediate stops, only where you started and where you stopped. That is the essence of telescoping.</p>
+
+  <h3>2. Prefix sums: answering "what is the sum of this range?"</h3>
+  <p>You are given <span class="mono">a = [3, 5, 2, 7, 4]</span> and must answer many questions like "what is the sum from index 1 through index 3?" Looping over the range for every question is correct and slow. The fix: build an array of <em>cumulative totals</em> once, where <span class="mono">P[i]</span> holds the sum of everything before index <span class="mono">i</span>, starting from 0.</p>
+  <div class="wrap" tabindex="0" role="region" aria-label="Building the prefix array one element at a time, scrollable">
+    <table>
+      <caption>Building the prefix array for a = [3, 5, 2, 7, 4]. Each total is the previous total plus the next element.</caption>
+      <thead>
+        <tr><th scope="col">position</th><th scope="col">new element</th><th scope="col">cumulative total</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>start</td><td>—</td><td class="hi">0</td></tr>
+        <tr><td>1</td><td>3</td><td class="hi">3</td></tr>
+        <tr><td>2</td><td>5</td><td class="hi">8</td></tr>
+        <tr><td>3</td><td>2</td><td class="hi">10</td></tr>
+        <tr><td>4</td><td>7</td><td class="hi">17</td></tr>
+        <tr><td>5</td><td>4</td><td class="hi">21</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>So <span class="mono">P = [0, 3, 8, 10, 17, 21]</span>. The extra leading zero is not decoration: it makes every range expressible the same way, including ranges that start at index 0. Rearranging the build rule, <span class="mono">P[i+1] = P[i] + a[i]</span>, gives</p>
+  <div class="eq">
+    a[i] = P[i+1] − P[i]<br>
+    <span class="note">every element of the original array is the difference of two neighbouring prefix sums</span>
+  </div>
+  <p>Now ask for <span class="mono">a[1] + a[2] + a[3]</span> and replace each element by its neighbouring difference:</p>
+  <div class="eq">
+    (P[2]−P[1]) + (P[3]−P[2]) + (P[4]−P[3]) = P[4] − P[1]<br>
+    <span class="note">P[2] and P[3] each appear once with + and once with −, so they cancel</span>
+    = 17 − 3 = 14
+    <span class="note">and 5 + 2 + 7 = 14, without looping over the range</span>
+  </div>
+  <div class="claim">
+    <span class="tag t-green">identity</span>
+    <div class="eq">rangeSum(l, r) = P[r+1] − P[l]
+    <span class="note">both endpoints included, zero-indexed; one subtraction per query</span></div>
+  </div>
+  <p>This is not a trick to memorise. It is the bank-balance identity wearing array notation: a prefix sum stores the whole history up to a position, and subtracting two histories removes the shared beginning, leaving exactly the interval between them.</p>
+  <div class="eq">
+<pre class="code-block">def build_prefix(a):
+    p = [0] * (len(a) + 1)
+    for i, x in enumerate(a):
+        p[i + 1] = p[i] + x
+    return p
+
+def range_sum(p, l, r):            # O(1) per query
+    return p[r + 1] - p[l]</pre>
+  </div>
+  <p>Building <span class="mono">P</span> costs one pass, <span class="mono">O(n)</span>. Every query after that costs <span class="mono">O(1)</span>.</p>
+
+  <h3>3. Difference arrays: applying "add v to this whole range" many times</h3>
+  <p>Prefix sums answer <em>queries</em> cheaply after the array is fixed. The opposite problem: the array starts at zero and you must apply many <em>updates</em>, each one "add v to every element from l through r". Visiting every element per update can cost <span class="mono">O(n·q)</span> for q updates.</p>
+  <p>Describe an update by its boundaries instead of its contents. To add 10 to indices 1 through 3, record two events: the added amount becomes 10 at index 1, and it stops after index 3, which means it must switch off at the first position outside the range, index 4.</p>
+  <div class="wrap" tabindex="0" role="region" aria-label="Difference array for one range add and its running total, scrollable">
+    <table>
+      <caption>One range add recorded as boundaries. The running total of d reproduces exactly the additions we wanted.</caption>
+      <thead>
+        <tr><th scope="col">index</th><th scope="col">d[index]</th><th scope="col">running total</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0</td><td>0</td><td class="hi">0</td></tr>
+        <tr><td>1</td><td>+10</td><td class="hi">10</td></tr>
+        <tr><td>2</td><td>0</td><td class="hi">10</td></tr>
+        <tr><td>3</td><td>0</td><td class="hi">10</td></tr>
+        <tr><td>4</td><td>−10</td><td class="hi">0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The positive boundary switches the addition on. The negative boundary switches it off. The running total of the boundaries is the update we wanted, <span class="mono">[0, 10, 10, 10, 0]</span>.</p>
+  <p>Why does the running total do that? Define the difference array of a sequence <span class="mono">A</span> by <span class="mono">D[i] = A[i] − A[i−1]</span>, with <span class="mono">A[−1] = 0</span>. Then add the differences up to position k:</p>
+  <div class="eq">
+    D[0] + D[1] + … + D[k] = A[0] + (A[1]−A[0]) + … + (A[k]−A[k−1])<br>
+    <span class="note">telescoping again: every intermediate A cancels</span>
+    = A[k]
+    <span class="note">so the prefix sum of a difference array rebuilds the sequence</span>
+  </div>
+  <p>That is the same identity as the bank balance and the prefix sum, run in the other direction. Accumulate all updates as boundaries first, then rebuild once:</p>
+  <div class="eq">
+<pre class="code-block">def apply_range_adds(a, ops):
+    d = [0] * (len(a) + 1)
+    for l, r, v in ops:        # each op is O(1), boundaries only
+        d[l] += v
+        d[r + 1] -= v
+    run = 0
+    for i in range(len(a)):    # one O(n) pass at the end, not per op
+        run += d[i]
+        a[i] += run</pre>
+  </div>
+  <p>Each update costs <span class="mono">O(1)</span>; one rebuild pass costs <span class="mono">O(n)</span>; q updates cost <span class="mono">O(n + q)</span> against the naive <span class="mono">O(n·q)</span>.</p>
+  <p><em>The distinction that matters.</em> Prefix sums and difference arrays are mathematical opposites, and neither replaces the other.</p>
+  <div class="wrap" tabindex="0" role="region" aria-label="Prefix sums versus difference arrays, scrollable">
+    <table>
+      <caption>The two techniques answer different questions: one makes queries cheap on a fixed array, the other makes updates cheap on a changing one.</caption>
+      <thead>
+        <tr><th scope="col">prefix sums</th><th scope="col">difference arrays</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>accumulate values</td><td>record changes</td></tr>
+        <tr><td>cheap queries on a fixed array</td><td>cheap updates on a changing array</td></tr>
+        <tr><td>query a range by two endpoints</td><td>apply a range add by two boundaries</td></tr>
+        <tr><td>build once, then read</td><td>record first, rebuild once at the end</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>One honest limit: the technique above is <em>offline</em>. You record all the updates, then rebuild. If you must interleave updates and queries freely, you need a Fenwick tree or a segment tree, which are the online versions of the same idea.</p>
+
+  <h3>4. Partial fractions: the same move on fractions</h3>
+  <p>Back to pure maths. Consider <span class="mono">1/2 + 1/6 + 1/12 + 1/20 + …</span> The denominators look arbitrary until you factor them: 2 = 1·2, 6 = 2·3, 12 = 3·4, 20 = 4·5. The general term is <span class="mono">1/(k(k+1))</span>.</p>
+  <p>Can each term be written as the difference of two neighbours? Try it:</p>
+  <div class="eq">
+    1/k − 1/(k+1) = (k+1)/(k(k+1)) − k/(k(k+1)) = 1/(k(k+1))<br>
+    <span class="note">common denominator, and the numerators differ by exactly one</span>
+  </div>
+  <p>So the sum collapses the way every sum in this section has collapsed:</p>
+  <div class="eq">
+    (1 − 1/2) + (1/2 − 1/3) + (1/3 − 1/4) + (1/4 − 1/5) = 1 − 1/5<br>
+    <span class="note">in general Σ (k = 1 … n) 1/(k(k+1)) = 1 − 1/(n+1); terms 1/2, 1/6, 1/12 look unrelated until you see each one as a difference</span>
+  </div>
+  <p>Some sums are hard only because their terms are written in a form that hides the cancellation. Rewriting a term as a difference of neighbouring expressions is called partial fraction decomposition, and the useful question is always the same: <em>can I write my term as F(k+1) − F(k) for some F?</em></p>
+
+  <h3>5. The discrete version of calculus</h3>
+  <p>Every technique above used one of two moves: find the change between consecutive values, or add consecutive changes to rebuild values. Those are the discrete counterparts of differentiation and integration. Define the finite difference</p>
+  <div class="eq">
+    ΔF(k) = F(k+1) − F(k)
+    <span class="note">the discrete derivative: how much F moved in one step</span>
+  </div>
+  <p>and telescoping gives</p>
+  <div class="claim">
+    <span class="tag t-green">identity</span>
+    <div class="eq">Σ (k = 0 … n−1) ΔF(k) = F(n) − F(0)
+    <span class="note">the discrete Fundamental Theorem of Calculus: accumulating the changes gives the net change</span></div>
+  </div>
+  <p>So telescoping is not a trick for simplifying fractions. It is the statement that summation undoes differencing, which is the same relationship the integral has with the derivative.</p>
+
+  <h3>6. Back to the sum of squares</h3>
+  <p>Both halves of this lesson were the two moves in partnership. You know <span class="mono">S₂(n) − S₂(n−1) = n²</span>: the finite difference of the unknown sum is a quadratic, which is exactly why the sum had to be a cubic. Finite differences named the degree and built a candidate (section 7); telescoping proved the candidate reproduces its terms (sections 4 and 5). One method discovers, the other verifies.</p>
+
+  <h3>7. How to recognise it in an interview</h3>
+  <ol>
+    <li><strong>You keep adding changes.</strong> Ask whether the total change is just the difference of the start and end values.</li>
+    <li><strong>Many range-sum queries on a fixed array.</strong> Think prefix sums: two cumulative totals, one subtraction.</li>
+    <li><strong>Many range updates.</strong> Think difference arrays: two boundaries per update, one rebuild pass.</li>
+    <li><strong>A sum with awkward-looking terms.</strong> Ask whether each term can be rewritten as <span class="mono">F(k+1) − F(k)</span>. Expand a few terms and look at what cancels.</li>
+    <li><strong>You must discover an unfamiliar formula.</strong> Generate a few values, take differences until a row is constant, read off the degree, fit, then prove the fit with the difference test (section 9, check 2).</li>
+  </ol>
+
+  <h3>8. Practice: think before calculating</h3>
+  <div class="check">
+    <p><strong>Four short exercises, no answers on this page.</strong> Each one is solvable with a single idea from this section.</p>
+    <ol>
+      <li><em>Telescoping.</em> Without adding each difference, which terms survive in <span class="mono">(8−3) + (15−8) + (24−15) + (35−24)</span>, and what is the total?</li>
+      <li><em>Prefix sums.</em> For <span class="mono">a = [4, 7, 2, 9, 6]</span>, build <span class="mono">P</span>, then compute the sum from index 1 through 3 using exactly two entries of <span class="mono">P</span>.</li>
+      <li><em>Difference arrays.</em> The array is all zeros, length 6, and you add 5 to indices 2 through 4. Which two positions of <span class="mono">d</span> change, to what values, and why?</li>
+      <li><em>A hidden pattern.</em> Rewrite a single term of <span class="mono">Σ (k = 1 … n) 1/((k+1)(k+2))</span> as a difference of two simpler fractions, then let the middle cancel. Do not evaluate term by term.</li>
+    </ol>
+    <p class="small" style="margin:12px 0 0">Attempt them here or in chat; ask for a hint and you get one line, not the answer.</p>
+  </div>
+
+  <h3>The mental model to keep</h3>
+  <div class="claim">
+    <span class="tag t-green">one sentence</span>
+    <div class="eq">accumulated differences = net change</div>
+  </div>
+  <ul>
+    <li><strong>Prefix sums</strong> store accumulated values, so a range is recovered by subtracting endpoints.</li>
+    <li><strong>Difference arrays</strong> store changes at boundaries, so one cumulative pass rebuilds their effects.</li>
+    <li><strong>Partial fractions</strong> rewrite terms as neighbouring differences, so the middle cancels.</li>
+    <li><strong>Finite differences</strong> study how a sequence changes, to discover a formula for its running total.</li>
+  </ul>
+  <p>Whenever you meet a long accumulation, pause and ask: <em>am I adding independent quantities, or am I adding changes that might cancel?</em> That one question turns an <span class="mono">O(n)</span> calculation into an <span class="mono">O(1)</span> expression, or exposes the structure behind a formula that looked impossible to guess.</p>
+
+  <p class="sidenote">In an interview, say the words: "this is a telescoping sum, so the whole middle cancels". It signals that you see the structure rather than that you remember a trick.</p>
+  <p>And when a problem asks for a sum you cannot telescope, the fallback is the finite-difference table in section 7: compute the first few values, look at the differences, guess the degree, fit. That method needs no inspiration and always produces a candidate that you can then prove by induction or by the difference test.</p>
+</section>
+
+<section id="checklist">
+  <span class="num">09 — keep this</span>
+  <h2>How to check any closed form yourself</h2>
+  <p>Four checks, no dependency on having memorised anything:</p>
+  <ol>
+    <li><strong>Three small cases.</strong> <span class="mono">n = 1, 2, 3</span> by hand. Catches almost every arithmetic slip.</li>
+    <li><strong>The difference test.</strong> Compute <span class="mono">F(n) − F(n−1)</span> and confirm it equals the term you are summing, then check the first value (<span class="mono">F(0) = 0</span> or <span class="mono">F(1) = </span> the first term). Both together are correct for all <span class="mono">n</span> — this is induction wearing a cheaper costume.</li>
+    <li><strong>The leading term.</strong> Compare with the integral. <span class="mono">Σ (k = 1 … n) k<sup>p</sup> ≈ n<sup>p+1</sup>/(p+1)</span>. Wrong degree or wrong constant means the formula is wrong, no matter how many small cases passed.</li>
+    <li><strong>One large value by machine.</strong> At <span class="mono">n = 1000</span> a hand-computed formula and a loop must agree, and a stale sign or an off-by-one shows up immediately.</li>
+  </ol>
+  <p>Checks 2 and 3 are the ones people skip, and they are the ones that catch structural errors. Small cases alone will happily pass a formula that is wrong for every <span class="mono">n &gt; 5</span>.</p>
+</section>
+
+<section id="next">
+  <span class="num">10 — your turn, when you want it</span>
+  <h2>Where to next</h2>
+  <p>Nothing here is a test. If it landed, say so and we move on.</p>
+  <div class="check">
+    <p><strong>One optional check, same machine, no answer given here.</strong> Pick one:</p>
+    <ol>
+      <li>Show that <span class="mono">Σ (k = 1 … n) (4k − 3) = 2n² − n</span> by telescoping. (Same machine as section 6's odd numbers; find the f.)</li>
+      <li>Find <span class="mono">Σ (k = 1 … n) k(k+1)</span>. (Harder: either build it from <span class="mono">Σk²</span> and <span class="mono">Σk</span>, or express <span class="mono">k(k+1)</span> as a difference of consecutive values of some cubic.)</li>
+    </ol>
+    <p class="small" style="margin:12px 0 0">Attempt it here or in chat; ask for a hint and you get one line, not the answer.</p>
+  </div>
+  <p>If it did not land, the honest next move is section 2 again with a different example, not rereading section 4. Tell me which step stopped making sense and I will rebuild from there.</p>
+</section>
+
+<footer>
+  <p>Kai Mori · discrete maths, CS core desk. Every number on this page is recomputed by <code>verify.py</code> in this folder before it is shown (<code>verified.json</code>); if a constant and the script ever disagree, the script wins.</p>
+  <p>Written offline: no external fonts, scripts or network requests.</p>
+</footer>
+
+</main>
+<script>
+(() => {
+  "use strict";
+
+  /* top-right scheme control: auto follows the OS, light/dark forces it.
+     Carried in ?scheme= so a local HTML course can pass it along. No storage. */
+  (() => {
+    const root = document.documentElement;
+    const buttons = [...document.querySelectorAll(".scheme button")];
+    if (!buttons.length) return;
+    const read = () => {
+      const v = new URL(location.href).searchParams.get("scheme");
+      return v === "light" || v === "dark" ? v : "auto";
+    };
+    const apply = (mode, push) => {
+      if (mode === "auto") delete root.dataset.theme;
+      else {
+        root.dataset.theme = mode;
+        // A reading palette overrides the scheme with !important, so a Light or
+        // Dark click would silently do nothing while one is active. Choosing a
+        // scheme here means dropping the palette; the picker can put it back.
+        delete root.dataset.readingTheme;
+      }
+      buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.scheme === mode)));
+      if (push) {
+        const url = new URL(location.href);
+        if (mode === "auto") url.searchParams.delete("scheme");
+        else url.searchParams.set("scheme", mode);
+        try { history.replaceState(history.state, "", url); } catch { /* an embed may deny this */ }
+      }
+    };
+    buttons.forEach(b => b.addEventListener("click", () => apply(b.dataset.scheme, true)));
+    apply(read(), false);
+  })();
+
+  /* 1. collapse the written-out sum */
+  const chain = document.getElementById("chain");
+  const btn = document.getElementById("collapse");
+  const out = document.getElementById("chainout");
+  if (chain && btn && out) {
+    btn.addEventListener("click", () => {
+      const now = chain.dataset.collapsed !== "true";
+      chain.dataset.collapsed = String(now);
+      btn.setAttribute("aria-pressed", String(now));
+      btn.textContent = now ? "Put the terms back" : "Collapse the sum";
+      out.innerHTML = now
+        ? "Only <b>−f(1)</b> and <b>+f(5)</b> survive: the sum is f(5) − f(1) = 25 − 1 = 24."
+        : "Every interior value appears once as <b>+</b> and once as <b>−</b>. Press collapse to cross them out.";
+    });
+  }
+
+  /* 2. two live checkers, same shape */
+  const cases = [
+    { input: "n2", run: "run2", out: "out2", prefix: "row", label: "²",
+      loop: n => { let s = 0; for (let k = 1; k <= n; k++) s += k * k; return s; },
+      formula: n => n * (n + 1) * (2 * n + 1) / 6,
+      shown: n => n + "·" + (n + 1) + "·" + (2 * n + 1) + "/6" },
+    { input: "n3", run: "run3", out: "out3", prefix: "row3", label: "³",
+      loop: n => { let s = 0; for (let k = 1; k <= n; k++) s += k * k * k; return s; },
+      formula: n => Math.pow(n * (n + 1) / 2, 2),
+      shown: n => "[" + n + "·" + (n + 1) + "/2]²" }
+  ];
+
+  cases.forEach(c => {
+    const input = document.getElementById(c.input);
+    const run = document.getElementById(c.run);
+    if (!input || !run) return;
+    const go = () => {
+      const n = Math.max(1, Math.min(2000, Math.floor(Number(input.value) || 1)));
+      const byLoop = c.loop(n);
+      const byFormula = c.formula(n);
+      const same = Math.abs(byLoop - byFormula) < 1e-9;
+      document.getElementById(c.prefix + "-loop").textContent =
+        "adding 1" + c.label + " … " + n + c.label + " by hand gives " + byLoop;
+      document.getElementById(c.prefix + "-formula").textContent =
+        "the formula " + c.shown(n) + " gives " + (Number.isInteger(byFormula) ? byFormula : byFormula.toFixed(4));
+      const verdict = document.getElementById(c.prefix + "-verdict");
+      verdict.textContent = same ? "they agree" : "they disagree — the formula is wrong, not the loop";
+      verdict.className = same ? "ok" : "bad";
+    };
+    run.addEventListener("click", go);
+    const slider = document.getElementById(c.input + "r");
+    input.addEventListener("input", () => {
+      if (slider) slider.value = String(Math.min(Number(slider.max), Number(input.value) || 1));
+      go();
+    });
+    if (slider) slider.addEventListener("input", () => { input.value = slider.value; go(); });
+  });
+
+  /* 3. wayfinding: reading progress + active section chip */
+  const bar = document.getElementById("progress");
+  const setBar = () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100).toFixed(2) + "%";
+  };
+  addEventListener("scroll", setBar, {passive: true});
+  setBar();
+
+  // active section: the one crossing a probe line a quarter down the viewport.
+  // A scroll listener (not IntersectionObserver) so the state is synchronous and
+  // testable, and so a deep link highlights correctly on first paint.
+  const tocLinks = [...document.querySelectorAll(".toc a, .rail a[href^='#']")];
+  const secEls = [...document.querySelectorAll("main section[id]")];
+  const markActive = () => {
+    const line = innerHeight * 0.25;
+    let cur = secEls.length ? secEls[0].id : "";
+    for (const sec of secEls) {
+      if (sec.getBoundingClientRect().top <= line) cur = sec.id; else break;
+    }
+    tocLinks.forEach(a => {
+      const on = a.getAttribute("href") === "#" + cur;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+  };
+  addEventListener("scroll", markActive, {passive: true});
+  addEventListener("resize", markActive);
+  markActive();
+  /* section-end prev/next links */
+  const secs = [...document.querySelectorAll("main section[id]")];
+  const titleOf = el => (el.querySelector("h2")?.textContent || el.id).trim();
+  secs.forEach((sec, i) => {
+    const nav = document.createElement("nav");
+    nav.className = "pager";
+    nav.setAttribute("aria-label", "Section navigation");
+    const mk = (target, text) => {
+      const a = document.createElement("a");
+      a.href = "#" + target.id; a.textContent = text;
+      return a;
+    };
+    if (secs[i - 1]) nav.append(mk(secs[i - 1], "← " + titleOf(secs[i - 1])));
+    if (secs[i + 1]) nav.append(mk(secs[i + 1], titleOf(secs[i + 1]) + " →"));
+    if (secs[i - 1] || secs[i + 1]) sec.append(nav);
+  });
+})();
+</script>
+</body>
+</html>

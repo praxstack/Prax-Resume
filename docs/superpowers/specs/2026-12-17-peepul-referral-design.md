@@ -36,7 +36,7 @@ Rewrote data retrieval code in Java, connected it to DynamoDB and exposed it thr
 ### Making study and everyday work easier
 
 - Knowledge Forge · Built Raycast shortcuts that turn a web page into structured notes in Obsidian. A review screen brings back material due for revision.
-- RevisionTracker · Made a task board that schedules follow-up practice one, seven and thirty days after a task is completed.
+- RevisionTracker · Made a task board that schedules follow-up practice at successive intervals of one, seven and thirty days.
 - Kitestring · Contributed to a focus tool that combines a timer, tasks and notes. Core features work offline, so a study session can continue without an internet connection.
 - Mac automation · Wrote scripts to organise books and flag duplicates. Built a study mode that saves display and focus preferences and restores them after a session.
 - Audio transcription · Built a pipeline that turns recordings into searchable text, labels speakers and supports translation.
