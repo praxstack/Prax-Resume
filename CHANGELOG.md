@@ -12,7 +12,7 @@
 
 ### Downloads and archives
 
-- Published a [searchable download page](https://praxstack.github.io/Prax-Resume/downloads/) with real previews, page filters and links to PDF and HTML files.
+- Published a [searchable download page](https://prax-resume-library.vercel.app/downloads/) with real previews, page filters and links to PDF and HTML files.
 - Grouped 36 PDFs into engineering, roles, Peepul, design archive and earlier editions. The 34 older documents retain previous location details.
 - Added five downloadable PDF assets, five ZIP collections and SHA-256 checksums. [Release notes](docs/library/v1.4.0.md)
 
