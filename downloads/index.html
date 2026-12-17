@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résumé library · Prakhar Shekhar Parthasarthi</title>
+<meta name="description" content="Download Prakhar’s software engineering résumé or browse role-specific PDFs, education projects and design editions.">
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script>
+<script defer src="library.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="identity" href="./"><svg viewBox="0 0 32 22" aria-hidden="true"><path stroke-width="3" d="M2 18 12 3h6L8 18zm11 0L23 3h6L19 18z"/></svg>Prakhar Shekhar Parthasarthi</a>
+<nav><a href="https://prax-portfolio-one.vercel.app/">Portfolio <svg><use href="#out"/></svg></a><a href="https://github.com/praxstack/Prax-Resume/releases/latest">Release notes <svg><use href="#out"/></svg></a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="copy">
+<p class="name">Software Engineer &nbsp; / &nbsp; Delhi, India</p>
+<h1>Résumé library</h1>
+<p>My work spans Java services at Amazon, full-stack products and applied AI. Start with the two-page résumé for a quick introduction.</p>
+<div class="actions"><a class="primary" download href="../Prakhar-Tech-2p.pdf"><svg><use href="#down"/></svg>Download 2-page PDF</a>
+<a class="secondary" href="../Prakhar-Tech-3p.pdf" target="_blank" rel="noopener">View extended CV <svg><use href="#out"/></svg></a></div>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 470 390" class="rings"><g fill="none" stroke="#b1c9fb" stroke-width="1">
+<circle cx="245" cy="200" r="161"/><circle cx="245" cy="200" r="178"/><circle cx="245" cy="200" r="195"/><circle cx="245" cy="200" r="212"/><circle cx="245" cy="200" r="229"/></g></svg>
+<img class="back" alt="" src="covers/design-04.jpg">
+<img class="mid" alt="" src="covers/design-01.jpg">
+<img class="front" alt="" src="covers/prakhar-tech-2p.jpg">
+</div></section>
+<section id="browse" aria-label="Browse documents">
+<div class="toolbar"><div id="categories" role="group" aria-label="Collection"></div>
+<div class="filters"><label><svg><use href="#find"/></svg><input type="search" placeholder="Search résumés" aria-label="Search résumés"></label>
+<select aria-label="Page count"><option value="">All lengths</option><option value="1">1 page</option><option value="2">2 pages</option><option value="3">3 pages</option></select></div></div>
+<div id="summary" role="status"></div>
+<div id="results"></div>
+<noscript><p><a href="https://github.com/praxstack/Prax-Resume/releases/latest">See all collections on GitHub</a></p></noscript>
+</section>
+</main>
+<footer class="wrap"><a href="https://github.com/praxstack/Prax-Resume">Source on GitHub <svg><use href="#out"/></svg></a><a id="complete">Download all PDFs <svg><use href="#down"/></svg></a></footer>
+</body></html>
