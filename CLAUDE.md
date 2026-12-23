@@ -11,7 +11,7 @@
 - **Owner:** Prakhar Shekhar Parthasarthi
 - **GitHub:** [github.com/praxstack](https://github.com/praxstack)
 - **LinkedIn:** [linkedin.com/in/prakharshekhar](https://www.linkedin.com/in/prakharshekhar)
-- **Location (current):** Shahjahanpur, UP · open to relocate
+- **Location (current):** Delhi, India · open to relocate
 - **Location (prior, used in role contexts):** Bengaluru (Amazon, Jul 2022 – Sep 2025)
 
 ---
@@ -29,7 +29,7 @@
 
 ### 1.2 · Location
 
-- **On resumes:** `Shahjahanpur, UP · open to relocate`
+- **On resumes:** `Delhi, India · open to relocate` (confirmed by the owner on 2026-12-23; older editions that still say Shahjahanpur are out of date)
 - **On role/experience entries** (where the role was performed): use the city of that role (e.g. Amazon role → `Bengaluru`)
 - **Never invent** a location — ask if unsure.
 
@@ -64,7 +64,7 @@
 
 ### 2.4 · Portfolio link
 
-- Canonical portfolio URL: `https://prax-portfolio-one.vercel.app` (also reachable at `prax-portfolio.vercel.app`). This link MAY appear in the contact/header area of resumes. Source repo: `github.com/praxstack/prax-portfolio`.
+- Canonical portfolio URL: `https://prax-portfolio-one.vercel.app` (this is the ONLY portfolio URL. `prax-portfolio.vercel.app`, without `-one`, belongs to someone else and showed another person's site on 2026-12-23: never use it). This link MAY appear in the contact/header area of resumes. Source repo: `github.com/praxstack/prax-portfolio`.
 
 ### 2.3 · No tagging the artifact
 
@@ -117,10 +117,11 @@
 These came from real user pushback in 2026-05. They are now rules:
 
 - **2026-05-18:** Use `prakhar.mnnit.2022@gmail.com` on all PII-bearing artifacts; never `prax.sr.sde@gmail.com`. *(§1.1)*
-- **2026-05-18:** Location is `Shahjahanpur, UP · open to relocate`, not Bengaluru, on the resume header. *(§1.2)*
+- **2026-05-18:** Location on the resume header is the current base, not Bengaluru. *(§1.2)*
 - **2026-05-18:** Do not put a `Tailored for — <Company>` pill on the resume. *(§2.3)*
 - **2026-05-18:** Do not invent projects on the resume. The Java agentic workflow engine is a *plan*, not a shipped project; it lives in `UNIFYAPPS_GENAI_PROJECT_SPEC.html` only, not on the resume. The shipped project is `ai-visual-code-review` (npm v2.4.1). *(§2.1, §2.2)*
 - **2026-05-18:** Default output is HTML, not PDF. *(§3.1)*
+- **2026-12-23:** Current location is `Delhi, India · open to relocate`, replacing Shahjahanpur. *(§0, §1.2)*
 
 ---
 
