@@ -28,7 +28,7 @@ console.log(`=== verify-resume: ${file} ===`);
 // ── PII contracts (AGENTS.md §1) ──
 assert(html.includes("prakhar.mnnit.2022@gmail.com"), "canonical email present");
 assert(!html.includes("prax.sr.sde"), "forbidden dev email ABSENT");
-assert(/Shahjahanpur,\s*UP/.test(html), "header location = Shahjahanpur, UP");
+assert(/Delhi,\s*India/.test(html), "header location = Delhi, India");
 // phone: no 10-digit / +91 sequences anywhere
 assert(!/(\+?91[\s-]?)?\b\d{10}\b/.test(html.replace(/\d{4}\s*[—–-]\s*\d{4}/g, "")), "no phone number leaked");
 assert(/github\.com\/praxstack/.test(html), "github profile present");

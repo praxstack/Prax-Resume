@@ -77,7 +77,7 @@ for (const s of [
 const src = readFileSync(HTML, "utf8");
 ck("canonical email", src.includes("prakhar.mnnit.2022@gmail.com"));
 ck("dev email absent", !src.includes("prax.sr.sde@gmail.com"));
-ck("Shahjahanpur header", src.includes("Shahjahanpur, UP &middot; open to relocate"));
+ck("Delhi header", src.includes("Delhi, India &middot; open to relocate"));
 ck("dead repo -pro absent", !src.includes("markdown-viewer-pro"));
 
 // 5) side margins from text x-positions (no rasterizer needed).
