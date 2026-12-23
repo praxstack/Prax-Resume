@@ -29,7 +29,7 @@ for (const f of files) {
     "no forbidden email":     !html.includes("prax.sr.sde"),
     "github":                 html.includes("github.com/praxstack"),
     "linkedin (full url)":    html.includes("linkedin.com/in/prakharshekhar"),
-    "Shahjahanpur location":  html.includes("Shahjahanpur"),
+    "Delhi location":  html.includes("Delhi"),
     "redis repo":             html.includes("redis-server-java"),
     "md repo = app":          html.includes("markdown-viewer-app"),
     "no md-pro slug":         !html.includes("markdown-viewer-pro"),

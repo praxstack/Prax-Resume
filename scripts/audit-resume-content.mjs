@@ -35,7 +35,7 @@ const REQUIRED = [
   "Jul 2022",
   "Sep 2025",
   "prakhar.mnnit.2022@gmail.com",
-  "Shahjahanpur, UP",
+  "Delhi, India",
   "github.com/praxstack",
   "linkedin.com/in/prakharshekhar",
 ];
