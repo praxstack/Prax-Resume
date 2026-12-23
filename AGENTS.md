@@ -64,7 +64,7 @@
 
 ### 2.4 · Portfolio link
 
-- Canonical portfolio URL: `https://prax-portfolio-one.vercel.app` (also reachable at `prax-portfolio.vercel.app`). This link MAY appear in the contact/header area of resumes. Source repo: `github.com/praxstack/prax-portfolio`.
+- Canonical portfolio URL: `https://prax-portfolio-one.vercel.app` (this is the ONLY portfolio URL. `prax-portfolio.vercel.app`, without `-one`, belongs to someone else and showed another person's site on 2026-12-23: never use it). This link MAY appear in the contact/header area of resumes. Source repo: `github.com/praxstack/prax-portfolio`.
 
 ### 2.3 · No tagging the artifact
 
