@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1 — 2026-12-25
+
+- The public library now serves the 34 older PDFs rebuilt with Delhi as the location. It was still serving the copies from before the change.
+- Collection ZIPs are served by the library itself, so they always match the PDFs on the page. The v1.4.0 release files keep the earlier location.
+
 ## 1.4.0 — 2026-12-17
 
 ### Engineering

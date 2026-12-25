@@ -4,7 +4,7 @@
 
 **Software Engineer** · Delhi, India · Open to relocate anywhere
 
-[Browse all 36 PDFs](https://prax-resume-library.vercel.app/downloads/) &nbsp; / &nbsp; [Portfolio](https://prax-portfolio-one.vercel.app/) &nbsp; / &nbsp; [Release notes](https://github.com/praxstack/Prax-Resume/releases/tag/v1.4.0) &nbsp; / &nbsp; [Complete ZIP](https://github.com/praxstack/Prax-Resume/releases/download/v1.4.0/Prakhar-Complete.zip)
+[Browse all 36 PDFs](https://prax-resume-library.vercel.app/downloads/) &nbsp; / &nbsp; [Portfolio](https://prax-portfolio-one.vercel.app/) &nbsp; / &nbsp; [Release notes](CHANGELOG.md) &nbsp; / &nbsp; [Complete ZIP](https://prax-resume-library.vercel.app/downloads/packs/Prakhar-Complete.zip)
 
 ## Engineering
 
@@ -12,17 +12,17 @@ For most referrals, send the two-page PDF. The longer CV adds examples of how I 
 
 | Edition | Download | Source |
 |---|---|---|
-| Software engineering · 2 pages | **[Get PDF](https://github.com/praxstack/Prax-Resume/releases/download/v1.4.0/Prakhar-Tech-2p.pdf)** | [HTML](Prakhar-Tech-2p.html) |
-| Extended technical CV · 3 pages | [Get PDF](https://github.com/praxstack/Prax-Resume/releases/download/v1.4.0/Prakhar-Tech-3p.pdf) | [HTML](Prakhar-Tech-3p.html) |
+| Software engineering · 2 pages | **[Get PDF](https://prax-resume-library.vercel.app/Prakhar-Tech-2p.pdf)** | [HTML](Prakhar-Tech-2p.html) |
+| Extended technical CV · 3 pages | [Get PDF](https://prax-resume-library.vercel.app/Prakhar-Tech-3p.pdf) | [HTML](Prakhar-Tech-3p.html) |
 
-[Both engineering PDFs](https://github.com/praxstack/Prax-Resume/releases/download/v1.4.0/Prakhar-Engineering.zip) · [Browse previews](https://prax-resume-library.vercel.app/downloads/#engineering)
+[Both engineering PDFs](https://prax-resume-library.vercel.app/downloads/packs/Prakhar-Engineering.zip) · [Browse previews](https://prax-resume-library.vercel.app/downloads/#engineering)
 
 > [!NOTE]
-> The two engineering PDFs above have my current Delhi location. Older editions below retain the contact details and project descriptions from their original publication dates.
+> Every edition lists my current Delhi location. Older editions keep the project descriptions from their original publication dates.
 
 ## Role editions
 
-Seven black-and-white profiles, each in two lengths. [Browse by role](https://prax-resume-library.vercel.app/downloads/#role-editions) · [Download all 14](https://github.com/praxstack/Prax-Resume/releases/download/v1.4.0/Prakhar-Roles.zip)
+Seven black-and-white profiles, each in two lengths. [Browse by role](https://prax-resume-library.vercel.app/downloads/#role-editions) · [Download all 14](https://prax-resume-library.vercel.app/downloads/packs/Prakhar-Roles.zip)
 
 | Profile | Focus | PDFs |
 |---|---|---|
@@ -38,17 +38,17 @@ Seven black-and-white profiles, each in two lengths. [Browse by role](https://pr
 
 | Edition | PDF | HTML |
 |---|---|---|
-| Digital literacy · original draft | [1 page](https://github.com/praxstack/Prax-Resume/releases/download/v1.4.0/Prakhar-Peepul-1p.pdf) | [Source](Prakhar%20%E2%80%94%20Peepul%20Digital%20Literacy.html) |
-| Cross-team referral | [2 pages](https://github.com/praxstack/Prax-Resume/releases/download/v1.4.0/Prakhar-Peepul-2p.pdf) | [Source](Prakhar-Peepul-2p.html) |
-| Extended project portfolio | [3 pages](https://github.com/praxstack/Prax-Resume/releases/download/v1.4.0/Prakhar-Peepul-3p.pdf) | [Source](Prakhar-Peepul-3p.html) |
+| Digital literacy · original draft | [1 page](Prakhar%20%E2%80%94%20Peepul%20Digital%20Literacy.pdf) | [Source](Prakhar%20%E2%80%94%20Peepul%20Digital%20Literacy.html) |
+| Cross-team referral | [2 pages](https://prax-resume-library.vercel.app/Prakhar-Peepul-2p.pdf) | [Source](Prakhar-Peepul-2p.html) |
+| Extended project portfolio | [3 pages](https://prax-resume-library.vercel.app/Prakhar-Peepul-3p.pdf) | [Source](Prakhar-Peepul-3p.html) |
 
-[Project evidence](docs/peepul/projects/) · [Browse previews](https://prax-resume-library.vercel.app/downloads/#peepul) · [Download all three](https://github.com/praxstack/Prax-Resume/releases/download/v1.4.0/Prakhar-Peepul.zip)
+[Project evidence](docs/peepul/projects/) · [Browse previews](https://prax-resume-library.vercel.app/downloads/#peepul) · [Download all three](https://prax-resume-library.vercel.app/downloads/packs/Prakhar-Peepul.zip)
 
 ## Design archive
 
 [![Fifteen résumé treatments including Riso Zine, Blueprint, Terminal Phosphor and Letterpress](docs/library/designs.jpg)](https://prax-resume-library.vercel.app/downloads/#design-archive)
 
-[Explore 15 designs](https://prax-resume-library.vercel.app/downloads/#design-archive) · [Download the collection](https://github.com/praxstack/Prax-Resume/releases/download/v1.4.0/Prakhar-Designs.zip) · [Source files](resumes-v2/)
+[Explore 15 designs](https://prax-resume-library.vercel.app/downloads/#design-archive) · [Download the collection](https://prax-resume-library.vercel.app/downloads/packs/Prakhar-Designs.zip) · [Source files](resumes-v2/)
 
 ## Earlier editions
 
@@ -57,7 +57,7 @@ Seven black-and-white profiles, each in two lengths. [Browse by role](https://pr
 <details>
 <summary><strong>Build, test and publish</strong></summary>
 
-The downloads page reads a generated manifest in <code>downloads/catalog.js</code>. Previews come from the actual first page of every PDF. The HTML links open source files on the matching GitHub tag. The public site contains the library and PDFs only.
+The downloads page reads a generated manifest in <code>downloads/catalog.js</code>. Previews come from the actual first page of every PDF. The HTML links open source files on <code>main</code>. The public site contains the library and PDFs only.
 
 Install Node.js, Python 3.10+ and Poppler. Use a fresh output directory for each build.
 
@@ -65,9 +65,9 @@ Install Node.js, Python 3.10+ and Poppler. Use a fresh output directory for each
 npm ci
 npx playwright install chromium
 npm test
-python3 scripts/resume-library.py --output .build/v1.4.0
+python3 scripts/resume-library.py --output .build/v1.4.1
 node scripts/check-library.mjs
-python3 -m http.server 5173 --directory .build/v1.4.0/site
+python3 -m http.server 5173 --directory .build/v1.4.1/site
 ```
 
 Open [the local gallery](http://localhost:5173/downloads/). Run <code>node scripts/check-library.mjs http://localhost:5173/downloads/</code> to check the primary download against the committed PDF.

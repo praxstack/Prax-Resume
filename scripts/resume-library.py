@@ -81,6 +81,11 @@ def build(out):
             for e,path in pairs:
                 if GROUPS.index(e["group"]) in groups:
                     z.write(path,e["group"]+"/"+path.name)
+    # The download page serves the packs itself, so they always match the PDFs beside them.
+    packs = site/"downloads"/"packs"
+    packs.mkdir()
+    for archive in assets.glob("*.zip"):
+        shutil.copyfile(archive, packs/archive.name)
     (assets/"SHA256SUMS.txt").write_text("".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in sorted(assets.iterdir())))
 
 
