@@ -1,13 +1,13 @@
 const $ = selector => document.querySelector(selector);
-const {version, groups, items} = library;
-const release = 'https://github.com/praxstack/Prax-Resume/releases/download/v' + version + '/Prakhar-';
+const {groups, items} = library;
+const release = 'packs/Prakhar-';
 const bundles = ['Engineering', 'Roles', 'Peepul', 'Designs'];
 const notes = [
   'Current editions · Delhi, India · Open to relocate anywhere',
   'Seven engineering profiles in two lengths.',
-  'Education and digital learning. These application materials predate the move to Delhi.',
+  'Education and digital learning.',
   'Fifteen visual treatments of an earlier résumé. Use the engineering editions for current details.',
-  'Original one-page and v3 copies with the previous location.'
+  'Original one-page and v3 copies.'
 ];
 const slug = name => name.toLowerCase().replaceAll(' ', '-');
 const names = ['All', ...groups];
@@ -30,7 +30,7 @@ for (const name of names) {
 function card(item) {
   const {pdf,id,pages,title,desc,html} = item;
   const label = title+' · '+pages+(pages===1?' page':' pages');
-  const source = 'https://github.com/praxstack/Prax-Resume/blob/v'+version+'/'+html;
+  const source = 'https://github.com/praxstack/Prax-Resume/blob/main/'+html;
   return `<article class="card">
     <a class="preview" href="${pdf}" target="_blank" rel="noopener" aria-label="Preview ${label}">
       <img loading="lazy" alt="" src="covers/${id}.jpg">

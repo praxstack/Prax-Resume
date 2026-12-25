@@ -1,5 +1,5 @@
 const library = {
-  "version": "1.4.0",
+  "version": "1.4.1",
   "groups": [
     "Engineering",
     "Role editions",
@@ -36,10 +36,10 @@ const library = {
       "title": "Forward deployed engineering",
       "desc": "Customer-facing systems and delivery",
       "pages": 1,
-      "size": 409,
+      "size": 282,
       "pdf": "../Prakhar%20%E2%80%94%20FDE%20%E2%80%94%201-Pager.pdf",
       "html": "Prakhar%20%E2%80%94%20FDE%20%E2%80%94%201-Pager.html",
-      "sha256": "3eec95d448200c5748250e2acf044a80f1dfb1cea69b5357dfc1c3ebb0713ed3"
+      "sha256": "e40bf11954ed552b9db9784065d69e1675bac99da242702e36ad81ebc90e0107"
     },
     {
       "id": "fde-2p",
@@ -47,10 +47,10 @@ const library = {
       "title": "Forward deployed engineering",
       "desc": "Customer-facing systems and delivery",
       "pages": 2,
-      "size": 604,
+      "size": 379,
       "pdf": "../Prakhar%20%E2%80%94%20FDE%20%E2%80%94%202-Pager.pdf",
       "html": "Prakhar%20%E2%80%94%20FDE%20%E2%80%94%202-Pager.html",
-      "sha256": "530e630aef0fe2ad501d3af99deef49288a93078ef04064dbc2cc8a7812af3be"
+      "sha256": "59a8feb8b0ae0d5166bcd72f5b0874c6e993d4e0c4a3df7b1e26270d49ad86f2"
     },
     {
       "id": "fte-2-1p",
@@ -58,10 +58,10 @@ const library = {
       "title": "Full-stack engineering",
       "desc": "Java, React and AWS",
       "pages": 1,
-      "size": 423,
+      "size": 294,
       "pdf": "../Prakhar%20%E2%80%94%20FTE%202%20%E2%80%94%201-Pager.pdf",
       "html": "Prakhar%20%E2%80%94%20FTE%202%20%E2%80%94%201-Pager.html",
-      "sha256": "fb1a1b1162952cda715bce8eba8d8f66e27190c139ebe139804f050752885a9b"
+      "sha256": "c842064710c46a8ecef84a08a774411dcc5cc072a85dbd57d84d5ab01422b664"
     },
     {
       "id": "fte-2-2p",
@@ -69,10 +69,10 @@ const library = {
       "title": "Full-stack engineering",
       "desc": "Java, React and AWS",
       "pages": 2,
-      "size": 618,
+      "size": 394,
       "pdf": "../Prakhar%20%E2%80%94%20FTE%202%20%E2%80%94%202-Pager.pdf",
       "html": "Prakhar%20%E2%80%94%20FTE%202%20%E2%80%94%202-Pager.html",
-      "sha256": "13ef1578c0646c041af164670e14cfd6572424cbc1c8ab17b936ed9c70e17d11"
+      "sha256": "dc84fc299cd8a04817fd138e0cb0a7f54c4fcf33968e289f4b40358b3e3319a7"
     },
     {
       "id": "genai-llm-1p",
@@ -80,10 +80,10 @@ const library = {
       "title": "Generative AI and LLMs",
       "desc": "Model integration and AWS Bedrock",
       "pages": 1,
-      "size": 282,
+      "size": 286,
       "pdf": "../Prakhar%20%E2%80%94%20GenAI%20LLM%20%E2%80%94%201-Pager.pdf",
       "html": "Prakhar%20%E2%80%94%20GenAI%20LLM%20%E2%80%94%201-Pager.html",
-      "sha256": "62e65bb5fb4564f4389174feac4e9360175c8a8c0cceea3f7556ce0463efcefc"
+      "sha256": "fcf666301014d8394111ac3242aeef7557097cb58ac8be428647e9bc43eb9c66"
     },
     {
       "id": "genai-llm-2p",
@@ -91,10 +91,10 @@ const library = {
       "title": "Generative AI and LLMs",
       "desc": "Model integration and AWS Bedrock",
       "pages": 2,
-      "size": 615,
+      "size": 390,
       "pdf": "../Prakhar%20%E2%80%94%20GenAI%20LLM%20%E2%80%94%202-Pager.pdf",
       "html": "Prakhar%20%E2%80%94%20GenAI%20LLM%20%E2%80%94%202-Pager.html",
-      "sha256": "f71ad5f8f3ffb065ed1f58fea85efe4c49787f2b2370bb8d72adb4702903500d"
+      "sha256": "388dd76a4efe8ccb89792761e1005919bf02dd4920933afb9816a89afabbe02e"
     },
     {
       "id": "katex-pro-1p",
@@ -102,10 +102,10 @@ const library = {
       "title": "KaTeX Pro",
       "desc": "Classic black-and-white full-stack edition",
       "pages": 1,
-      "size": 445,
+      "size": 312,
       "pdf": "../Prakhar%20%E2%80%94%20KaTeX%20Pro%201-Pager.pdf",
       "html": "Prakhar%20%E2%80%94%20KaTeX%20Pro%201-Pager.html",
-      "sha256": "b3f133778204ca79bf6ddec5757fbd7e20d4b18d0e3b79624f3ef22bc6f8cfe6"
+      "sha256": "b45e45358bd990883501344cea840b12054ad40f16a1fae5797555a58150e460"
     },
     {
       "id": "katex-pro-2p",
@@ -113,10 +113,10 @@ const library = {
       "title": "KaTeX Pro",
       "desc": "Classic black-and-white full-stack edition",
       "pages": 2,
-      "size": 628,
+      "size": 405,
       "pdf": "../Prakhar%20%E2%80%94%20KaTeX%20Pro%202-Pager.pdf",
       "html": "Prakhar%20%E2%80%94%20KaTeX%20Pro%202-Pager.html",
-      "sha256": "8b226ce108287783d130658bd7b923b38a25097a06621180c25eca975a1db01d"
+      "sha256": "b311d8dd94a7badc4d49f0e6443dae18ad1013e9c47860008ac21c251b3b0052"
     },
     {
       "id": "mts-1p",
@@ -124,10 +124,10 @@ const library = {
       "title": "Member of Technical Staff",
       "desc": "Systems, correctness and AI infrastructure",
       "pages": 1,
-      "size": 416,
+      "size": 278,
       "pdf": "../Prakhar%20%E2%80%94%20MTS%20%E2%80%94%201-Pager.pdf",
       "html": "Prakhar%20%E2%80%94%20MTS%20%E2%80%94%201-Pager.html",
-      "sha256": "cf1e27ffe6332b35709894aa3e5aaacc26bcbc1bdcc97e5c73c0a86745f4a7e7"
+      "sha256": "07d0408aa5d6bdc36d846de6a4445d431c3c005d3fcf8d63c893e9f73172e21c"
     },
     {
       "id": "mts-2p",
@@ -135,10 +135,10 @@ const library = {
       "title": "Member of Technical Staff",
       "desc": "Systems, correctness and AI infrastructure",
       "pages": 2,
-      "size": 604,
+      "size": 376,
       "pdf": "../Prakhar%20%E2%80%94%20MTS%20%E2%80%94%202-Pager.pdf",
       "html": "Prakhar%20%E2%80%94%20MTS%20%E2%80%94%202-Pager.html",
-      "sha256": "ab54f7a6f04d3fdcfee9fca0a40da28d845941a314e1bc3371d009c4aa0f8e26"
+      "sha256": "3986e839250876f7676bc2764b908cf8d068752fdad09250dddd2da3a893e729"
     },
     {
       "id": "sde-2-1p",
@@ -146,10 +146,10 @@ const library = {
       "title": "SDE II",
       "desc": "Distributed systems and Java services",
       "pages": 1,
-      "size": 423,
+      "size": 293,
       "pdf": "../Prakhar%20%E2%80%94%20SDE%202%20%E2%80%94%201-Pager.pdf",
       "html": "Prakhar%20%E2%80%94%20SDE%202%20%E2%80%94%201-Pager.html",
-      "sha256": "12f20823dcd0d339bf7ce0b43d2b07da2d376cf2b0a00ad3595bc0a867fe13f1"
+      "sha256": "4e2edc38559851b0c7356288624fe2be7b6779d63c635f45e91c6e8eee7965d4"
     },
     {
       "id": "sde-2-2p",
@@ -157,10 +157,10 @@ const library = {
       "title": "SDE II",
       "desc": "Distributed systems and Java services",
       "pages": 2,
-      "size": 611,
+      "size": 389,
       "pdf": "../Prakhar%20%E2%80%94%20SDE%202%20%E2%80%94%202-Pager.pdf",
       "html": "Prakhar%20%E2%80%94%20SDE%202%20%E2%80%94%202-Pager.html",
-      "sha256": "3ac884306ac4dbb128b79bb590236b0d7c7e2698cb1d589571565cbd17030596"
+      "sha256": "2f28fecbd9cf6bf564d97908cb786a7046c9f4cab2f28a05e561ced274f7feb7"
     },
     {
       "id": "sde-ai-1p",
@@ -168,10 +168,10 @@ const library = {
       "title": "Applied AI engineering",
       "desc": "AI features and backend services",
       "pages": 1,
-      "size": 414,
+      "size": 272,
       "pdf": "../Prakhar%20%E2%80%94%20SDE%20AI%20%E2%80%94%201-Pager.pdf",
       "html": "Prakhar%20%E2%80%94%20SDE%20AI%20%E2%80%94%201-Pager.html",
-      "sha256": "4a3d9556a6eb6d1efec40e159c59262b454aed1198de930f88f633e6f4fdcb42"
+      "sha256": "61198e926ddf712854fedf2f6810d0f34d0006b87c2d0b235449a0bb0d042f92"
     },
     {
       "id": "sde-ai-2p",
@@ -179,10 +179,10 @@ const library = {
       "title": "Applied AI engineering",
       "desc": "AI features and backend services",
       "pages": 2,
-      "size": 610,
+      "size": 385,
       "pdf": "../Prakhar%20%E2%80%94%20SDE%20AI%20%E2%80%94%202-Pager.pdf",
       "html": "Prakhar%20%E2%80%94%20SDE%20AI%20%E2%80%94%202-Pager.html",
-      "sha256": "8a63c9da8e08a84e2e8231ade50a44ac00f33e167c3a6231b47dbecb340db27b"
+      "sha256": "6bc4ba3c57fdc54a4d5d9af5432d6fdbbf4c8a8ef80264fec810e36d5828fbd9"
     },
     {
       "id": "peepul-1p",
@@ -190,10 +190,10 @@ const library = {
       "title": "Peepul",
       "desc": "Original digital literacy draft",
       "pages": 1,
-      "size": 138,
+      "size": 42,
       "pdf": "../Prakhar%20%E2%80%94%20Peepul%20Digital%20Literacy.pdf",
       "html": "Prakhar%20%E2%80%94%20Peepul%20Digital%20Literacy.html",
-      "sha256": "a16cd682acf22109521b21ff1a15503a1d7b0c23846364ec7ae844ecdad48a86"
+      "sha256": "c77b19ce5e171d8c378efc1a3ab76495d424e1381d8073780a5bf8f5f21f5748"
     },
     {
       "id": "peepul-2p",
@@ -201,10 +201,10 @@ const library = {
       "title": "Peepul",
       "desc": "Education and technology referral",
       "pages": 2,
-      "size": 203,
+      "size": 89,
       "pdf": "../Prakhar-Peepul-2p.pdf",
       "html": "Prakhar-Peepul-2p.html",
-      "sha256": "768415274834a96f6ba3a40db06c569312b8a167e456fa0ddffed79f9d06690b"
+      "sha256": "e53b48d46c80a174d67f0ffe987b28c3590cf4fbd7ec59a040fd7ba5b8b3837e"
     },
     {
       "id": "peepul-3p",
@@ -212,10 +212,10 @@ const library = {
       "title": "Peepul",
       "desc": "Extended project portfolio",
       "pages": 3,
-      "size": 216,
+      "size": 99,
       "pdf": "../Prakhar-Peepul-3p.pdf",
       "html": "Prakhar-Peepul-3p.html",
-      "sha256": "14f221b5a0443b37720a9dff94423b4213c55254a5f3febc86e55307e5d5b175"
+      "sha256": "0a17a987f33f642c61f837ac6ca4507fa74d69c352262a0b7ab6df31ac241e3b"
     },
     {
       "id": "design-01",
@@ -223,10 +223,10 @@ const library = {
       "title": "Riso Zine",
       "desc": "Visual collection",
       "pages": 2,
-      "size": 670,
+      "size": 614,
       "pdf": "../resumes-v2/Resume%2001%20%E2%80%94%20Riso%20Zine.pdf",
       "html": "resumes-v2/Resume%2001%20%E2%80%94%20Riso%20Zine.html",
-      "sha256": "94a6aae7ba03939c00b1fdc1b9dd208c8c3d892f8aac8a3cc7ac3addca27155c"
+      "sha256": "898200d1f28906afbd8e6a75fde7978be33ed4415ac78393bb09d245d6dc681c"
     },
     {
       "id": "design-02",
@@ -234,10 +234,10 @@ const library = {
       "title": "Stadium Issue",
       "desc": "Visual collection",
       "pages": 2,
-      "size": 644,
+      "size": 445,
       "pdf": "../resumes-v2/Resume%2002%20%E2%80%94%20Stadium%20Issue.pdf",
       "html": "resumes-v2/Resume%2002%20%E2%80%94%20Stadium%20Issue.html",
-      "sha256": "1fdfbaa1e1669fb7e01b13f8992ff54b134ab57627a424054cc13c40a2f0b13b"
+      "sha256": "3b96919779c0287bca714395e5b546931c2a793906379a727b871020bbca200e"
     },
     {
       "id": "design-03",
@@ -245,10 +245,10 @@ const library = {
       "title": "Pulp Press",
       "desc": "Visual collection",
       "pages": 2,
-      "size": 1087,
+      "size": 1005,
       "pdf": "../resumes-v2/Resume%2003%20%E2%80%94%20Pulp%20Press.pdf",
       "html": "resumes-v2/Resume%2003%20%E2%80%94%20Pulp%20Press.html",
-      "sha256": "09d151dac7ceb0de3e2684a832c449c621bf623392a2a92603509b28d83604be"
+      "sha256": "72b17c74a45b21869ff4d30ace8e404323d496edb6bef9d07c2a4c0278c7419d"
     },
     {
       "id": "design-04",
@@ -256,10 +256,10 @@ const library = {
       "title": "Blueprint BETA",
       "desc": "Visual collection",
       "pages": 2,
-      "size": 892,
+      "size": 678,
       "pdf": "../resumes-v2/Resume%2004%20%E2%80%94%20Blueprint%20BETA.pdf",
       "html": "resumes-v2/Resume%2004%20%E2%80%94%20Blueprint%20BETA.html",
-      "sha256": "4bcdf92056800998406342f97a069ff535a23e3a2b67ababb2fa8f7fc5e4093a"
+      "sha256": "cfe6ec811e38905753c57d8e9e549c0005a79dd5a346cd880da0923f7af24466"
     },
     {
       "id": "design-05",
@@ -267,10 +267,10 @@ const library = {
       "title": "Terminal Phosphor",
       "desc": "Visual collection",
       "pages": 2,
-      "size": 368,
+      "size": 199,
       "pdf": "../resumes-v2/Resume%2005%20%E2%80%94%20Terminal%20Phosphor.pdf",
       "html": "resumes-v2/Resume%2005%20%E2%80%94%20Terminal%20Phosphor.html",
-      "sha256": "bbaa1ae50905492428bea3e627cd03c432c9b6081e83c47dab41757997449856"
+      "sha256": "75dc2146401c6b500039ea836093432f58cfb17a9ad9707009d493bf5afda18a"
     },
     {
       "id": "design-06",
@@ -278,10 +278,10 @@ const library = {
       "title": "Halftone Comic",
       "desc": "Visual collection",
       "pages": 2,
-      "size": 4146,
+      "size": 4070,
       "pdf": "../resumes-v2/Resume%2006%20%E2%80%94%20Halftone%20Comic.pdf",
       "html": "resumes-v2/Resume%2006%20%E2%80%94%20Halftone%20Comic.html",
-      "sha256": "2de6ebd40e6213f06e3be78a816a8660c77ff8c75e41d8e2a726a23ac4c1c8e3"
+      "sha256": "c1c8eec36af5431ea6c4a638cf8dda74f67f8ec526c11555624b38f2d2964e5a"
     },
     {
       "id": "design-07",
@@ -289,10 +289,10 @@ const library = {
       "title": "Letterpress Keepsake",
       "desc": "Visual collection",
       "pages": 2,
-      "size": 762,
+      "size": 707,
       "pdf": "../resumes-v2/Resume%2007%20%E2%80%94%20Letterpress%20Keepsake.pdf",
       "html": "resumes-v2/Resume%2007%20%E2%80%94%20Letterpress%20Keepsake.html",
-      "sha256": "c400e832ee4a3c58dfff0f12e6d47f83218187a69a3a40d334579ffed05f0368"
+      "sha256": "ffac6755ee8a7f52bf2881cf2fc994f6877bfa3872f45f588ddfa28a225a2f9c"
     },
     {
       "id": "design-08",
@@ -300,10 +300,10 @@ const library = {
       "title": "Swiss Flag Poster",
       "desc": "Visual collection",
       "pages": 2,
-      "size": 532,
+      "size": 379,
       "pdf": "../resumes-v2/Resume%2008%20%E2%80%94%20Swiss%20Flag%20Poster.pdf",
       "html": "resumes-v2/Resume%2008%20%E2%80%94%20Swiss%20Flag%20Poster.html",
-      "sha256": "82d4f6a19b2e0ff8a1bbc61400f981fbcf25b1522c61892f2fad05c41de65ba4"
+      "sha256": "701adaf5e0f8610dbc95753e30eaad54729833daaf192ce7f057bc057153d691"
     },
     {
       "id": "design-09",
@@ -311,10 +311,10 @@ const library = {
       "title": "Vinyl Sleeve",
       "desc": "Visual collection",
       "pages": 2,
-      "size": 1930,
+      "size": 1818,
       "pdf": "../resumes-v2/Resume%2009%20%E2%80%94%20Vinyl%20Sleeve.pdf",
       "html": "resumes-v2/Resume%2009%20%E2%80%94%20Vinyl%20Sleeve.html",
-      "sha256": "06070ed910b36c617fc6d6db01d0c39c0d58f0a0afe011588a1dc9890d46b0d0"
+      "sha256": "fef19c748b7c0285e9fae2b1420401e05b859db936ee9db4754a7b1d556ef44c"
     },
     {
       "id": "design-10",
@@ -322,10 +322,10 @@ const library = {
       "title": "Playbill Marquee",
       "desc": "Visual collection",
       "pages": 2,
-      "size": 1292,
+      "size": 1252,
       "pdf": "../resumes-v2/Resume%2010%20%E2%80%94%20Playbill%20Marquee.pdf",
       "html": "resumes-v2/Resume%2010%20%E2%80%94%20Playbill%20Marquee.html",
-      "sha256": "10e4e7ecab7c387a1775635fd08df18955b92c63a1f431e0bd01cf19de8438df"
+      "sha256": "2b9b1b048dc1c590893823496e71f83d18ad0ec20915b4dff07e1898b37762b6"
     },
     {
       "id": "design-11",
@@ -333,10 +333,10 @@ const library = {
       "title": "Boarding Pass",
       "desc": "Visual collection",
       "pages": 2,
-      "size": 626,
+      "size": 521,
       "pdf": "../resumes-v2/Resume%2011%20%E2%80%94%20Boarding%20Pass.pdf",
       "html": "resumes-v2/Resume%2011%20%E2%80%94%20Boarding%20Pass.html",
-      "sha256": "dc55df491d05a6bfb60809e8e4d4fb20e1b502d9c157d49a0e751551c1cdbec3"
+      "sha256": "928c70d1bc03ccac2c24fabccae22e96183c7b15186465c39321a051d97a30c5"
     },
     {
       "id": "design-12",
@@ -344,10 +344,10 @@ const library = {
       "title": "IDE",
       "desc": "Visual collection",
       "pages": 2,
-      "size": 248,
+      "size": 133,
       "pdf": "../resumes-v2/Resume%2012%20%E2%80%94%20IDE.pdf",
       "html": "resumes-v2/Resume%2012%20%E2%80%94%20IDE.html",
-      "sha256": "ba39c84708358c85056e591d16f29866f1f0b024ca5e714fa230e0f542012ba2"
+      "sha256": "cfd30e8a7e8da25d77f0ca29e4ed4f58ad4e9c98c789e3f116bd9b96de50d4fe"
     },
     {
       "id": "design-13",
@@ -355,10 +355,10 @@ const library = {
       "title": "Trading Card",
       "desc": "Visual collection",
       "pages": 2,
-      "size": 660,
+      "size": 487,
       "pdf": "../resumes-v2/Resume%2013%20%E2%80%94%20Trading%20Card.pdf",
       "html": "resumes-v2/Resume%2013%20%E2%80%94%20Trading%20Card.html",
-      "sha256": "5817a1021d80642607e887bb1026abe2a7ecce1e5a3dc9d4a6788cb0879056f8"
+      "sha256": "38bdf5e82302b9a44585781e699c04acb2c4a17d89c75b3c73fa129b402e4aaa"
     },
     {
       "id": "design-14",
@@ -366,10 +366,10 @@ const library = {
       "title": "Newspaper",
       "desc": "Visual collection",
       "pages": 2,
-      "size": 764,
+      "size": 756,
       "pdf": "../resumes-v2/Resume%2014%20%E2%80%94%20Newspaper.pdf",
       "html": "resumes-v2/Resume%2014%20%E2%80%94%20Newspaper.html",
-      "sha256": "8511fc167b6415e5de96cdb08918f9a69f00c73ddac57306de70ca8371ef77f5"
+      "sha256": "82c66f9f951de4d816c6582102c84df7acecb7b7fa42ceb25f1dfaeda6758d7d"
     },
     {
       "id": "design-15",
@@ -377,10 +377,10 @@ const library = {
       "title": "Keynote",
       "desc": "Visual collection",
       "pages": 2,
-      "size": 626,
+      "size": 437,
       "pdf": "../resumes-v2/Resume%2015%20%E2%80%94%20Keynote.pdf",
       "html": "resumes-v2/Resume%2015%20%E2%80%94%20Keynote.html",
-      "sha256": "82add5a64a7bc8bfeb938a99f26dc9ddbf6541289e29ed50d412c2a004ee1f74"
+      "sha256": "cdbd04e5e9daa2a608f78c866e65e27c0127cd2536ca223b3a1e3a7e45d3bb0e"
     },
     {
       "id": "original",
@@ -388,10 +388,10 @@ const library = {
       "title": "Original résumé",
       "desc": "Previous general edition",
       "pages": 1,
-      "size": 444,
+      "size": 337,
       "pdf": "../Prakhar%20Shekhar%20Parthasarthi%20Resume.pdf",
       "html": "Prakhar%20Shekhar%20Parthasarthi%20Resume.html",
-      "sha256": "2d4143c2c8681e319625ee139807f66944951291034f01443913eafaa508ef2b"
+      "sha256": "61806db970d79e8bde17728d189e90ed5f79f08902f00d1417430a99bf029cb8"
     },
     {
       "id": "original-v3",
@@ -399,10 +399,10 @@ const library = {
       "title": "Engineering v3",
       "desc": "Previous general edition",
       "pages": 3,
-      "size": 800,
+      "size": 563,
       "pdf": "../Prakhar%20Shekhar%20Parthasarthi%20Resume%20-%20v3.pdf",
       "html": "Prakhar%20Shekhar%20Parthasarthi%20Resume%20-%20v3.html",
-      "sha256": "1bcc5775d8f71f4c9966757c1281a34cfe129eccf4b47a1e25c703c29ae92ac7"
+      "sha256": "1a16f2f7ea31214de115e5b80464ddffebf7617937e6e191e173f35f4400dd59"
     }
   ]
 };
