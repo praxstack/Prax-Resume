@@ -3,7 +3,8 @@
 ## 1.4.1 — 2026-12-25
 
 - The public library now serves the 34 older PDFs rebuilt with Delhi as the location. It was still serving the copies from before the change.
-- Collection ZIPs are served by the library itself, so they always match the PDFs on the page. The v1.4.0 release files keep the earlier location.
+- Collection ZIPs are served by the library itself, so they always match the PDFs on the page.
+- The v1.4.0 release files were replaced on 2026-12-26 with the Delhi versions, so every copy of the 36 PDFs now shows the same location.
 
 ## 1.4.0 — 2026-12-17
 
@@ -18,7 +19,7 @@
 ### Downloads and archives
 
 - Published a [searchable download page](https://prax-resume-library.vercel.app/downloads/) with real previews, page filters and links to PDF and HTML files.
-- Grouped 36 PDFs into engineering, roles, Peepul, design archive and earlier editions. The 34 older documents retain previous location details.
+- Grouped 36 PDFs into engineering, roles, Peepul, design archive and earlier editions. The 34 older documents kept their previous location at first; see 1.4.1 for the update.
 - Added five downloadable PDF assets, five ZIP collections and SHA-256 checksums. [Release notes](docs/library/v1.4.0.md)
 
 ## 1.3.0 — 2026-10-05
