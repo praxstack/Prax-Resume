@@ -13,7 +13,7 @@
  * The dark PDF uses screen emulation so dark tokens apply, then we tell
  * Playwright to print backgrounds.
  */
-import { chromium } from "playwright";
+import { launchChromium } from "./launch-chromium.mjs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -23,7 +23,7 @@ const html = resolve(root, "Prakhar — UnifyApps FDSE.html");
 const lightOut = resolve(root, "Prakhar — UnifyApps FDSE.pdf");
 const darkOut = resolve(root, "Prakhar — UnifyApps FDSE — dark.pdf");
 
-const browser = await chromium.launch();
+const browser = await launchChromium();
 
 // LIGHT — print media (matches the existing @media print rules)
 {

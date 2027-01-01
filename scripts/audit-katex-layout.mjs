@@ -7,7 +7,7 @@
 import { readdirSync } from "node:fs";
 import { resolve, basename } from "node:path";
 import { pathToFileURL } from "node:url";
-import { chromium } from "playwright";
+import { launchChromium } from "./launch-chromium.mjs";
 import { assertLayoutOk, auditHtmlLayout } from "./katex-layout.mjs";
 
 const root = resolve(import.meta.dirname, "..");
@@ -19,7 +19,7 @@ const files = (args.length
       .sort()
       .map((f) => resolve(root, f)));
 
-const browser = await chromium.launch();
+const browser = await launchChromium();
 let fail = 0;
 for (const file of files) {
   const report = await auditHtmlLayout(browser, pathToFileURL(file).href);

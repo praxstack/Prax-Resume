@@ -20,7 +20,7 @@
  *
  *   node scripts/audit-themes-layout.mjs [theme.html ...]   (default: all 15)
  */
-import { chromium } from "playwright";
+import { launchChromium } from "./launch-chromium.mjs";
 import { readdirSync } from "node:fs";
 import { basename, dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -108,7 +108,7 @@ if (!args.length && files.length !== EXPECTED_THEMES) {
 
 let browser;
 try {
-  browser = await chromium.launch();
+  browser = await launchChromium();
 } catch (e) {
   console.error(`browser launch failed: ${e.message.split("\n")[0]}\nRun: npx playwright install chromium`);
   process.exit(1);

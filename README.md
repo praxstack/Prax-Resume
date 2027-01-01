@@ -59,7 +59,7 @@ Seven black-and-white profiles, each in two lengths. [Browse by role](https://pr
 
 The downloads page reads a generated manifest in <code>downloads/catalog.js</code>. Previews come from the actual first page of every PDF. The HTML links open source files on <code>main</code>. The public site contains the library and PDFs only.
 
-Install Node.js, Python 3.10+ and Poppler. Use a fresh output directory for each build.
+Install Node.js, Python 3.10+ and Poppler. Use a fresh output directory for each build. In a Claude cloud session, skip the <code>playwright install</code> line: the scripts use the browser that is already there.
 
 ```sh
 npm ci
