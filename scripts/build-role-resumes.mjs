@@ -8,7 +8,7 @@
  */
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { resolve, basename } from "node:path";
-import { chromium } from "playwright";
+import { launchChromium } from "./launch-chromium.mjs";
 import { pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import { katexStyleBlock, katexProStyleBlock } from "./load-katex-styles.mjs";
@@ -649,7 +649,7 @@ if (CHECK_HTML) {
   process.exit(htmlMismatch ? 1 : 0);
 }
 
-const browser = await chromium.launch();
+const browser = await launchChromium();
 let layoutFail = 0;
 
 for (const htmlPath of outputs) {

@@ -7,7 +7,7 @@
  *   npm run pdf                                               # shortcut for default
  */
 
-import { chromium } from "playwright";
+import { launchChromium } from "./launch-chromium.mjs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, resolve, basename, extname } from "node:path";
 import { existsSync, readFileSync } from "node:fs";
@@ -35,7 +35,7 @@ const A4_HEIGHT_PX = Math.round(297 / MM_PER_PX);
 const isKaTeXResume = readFileSync(htmlPath, "utf8").includes('class="resume-page"');
 
 const started = Date.now();
-const browser = await chromium.launch();
+const browser = await launchChromium();
 const page = await browser.newPage();
 
 await page.setViewportSize({ width: A4_WIDTH_PX, height: A4_HEIGHT_PX });

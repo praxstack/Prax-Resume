@@ -9,7 +9,7 @@
  *
  *   node scripts/build-resume-pdf.mjs "<input.html>" "<output.pdf>"
  */
-import { chromium } from "playwright";
+import { launchChromium } from "./launch-chromium.mjs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, resolve, basename, extname } from "node:path";
 import { existsSync } from "node:fs";
@@ -30,7 +30,7 @@ const MARGIN = 12 * MM;          // @page margin top+bottom
 const CONTENT_H = A4_H - 2 * MARGIN; // ~1032px printable per page
 
 const t0 = Date.now();
-const browser = await chromium.launch();
+const browser = await launchChromium();
 const page = await browser.newPage();
 await page.emulateMedia({ media: "print" });
 await page.goto(pathToFileURL(htmlPath).href, { waitUntil: "networkidle" });

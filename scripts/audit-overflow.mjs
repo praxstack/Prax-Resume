@@ -5,7 +5,7 @@
  * bottom edge (minus 2mm safety). Flags content silently clipped by
  * overflow:hidden.
  */
-import { chromium } from "playwright";
+import { launchChromium } from "./launch-chromium.mjs";
 import { readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -17,7 +17,7 @@ const files = readdirSync(srcDir)
   .filter((f) => /\.html$/.test(f) && /(^resume-\d+|^Resume\s+\d+)/.test(f))
   .sort((a, b) => +(a.match(/\d+/)?.[0] ?? 0) - +(b.match(/\d+/)?.[0] ?? 0));
 
-const browser = await chromium.launch();
+const browser = await launchChromium();
 let anyFail = false;
 for (const f of files) {
   const page = await browser.newPage({ viewport: { width: 1200, height: 1800 } });

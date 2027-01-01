@@ -10,7 +10,7 @@
  *
  *   node scripts/build-all-pdfs.mjs
  */
-import { chromium } from "playwright";
+import { launchChromium } from "./launch-chromium.mjs";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { dirname, resolve, join, basename } from "node:path";
 import { existsSync, readdirSync, statSync } from "node:fs";
@@ -28,7 +28,7 @@ for (const f of readdirSync(v2dir).filter(f => /^Resume \d\d .*\.html$/.test(f))
   jobs.push({ html: join(v2dir, f), pdf: join(v2dir, f.replace(/\.html$/, ".pdf")) });
 }
 
-const browser = await chromium.launch();
+const browser = await launchChromium();
 let ok = 0, fail = 0;
 for (const { html, pdf } of jobs) {
   const t0 = Date.now();

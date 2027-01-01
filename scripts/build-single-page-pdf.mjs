@@ -26,7 +26,7 @@
  * only the height grows to fit everything on one page.
  */
 
-import { chromium } from "playwright";
+import { launchChromium } from "./launch-chromium.mjs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, resolve, basename, extname } from "node:path";
 import { existsSync, readFileSync } from "node:fs";
@@ -57,7 +57,7 @@ function pdfPageCount(buf) {
 }
 
 const started = Date.now();
-const browser = await chromium.launch();
+const browser = await launchChromium();
 const page = await browser.newPage();
 
 await page.emulateMedia({ media: "print" }); // matches what page.pdf() renders with

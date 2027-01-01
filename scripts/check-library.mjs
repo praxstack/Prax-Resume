@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
+import { launchChromium } from "./launch-chromium.mjs";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 const base = process.argv[2] ?? pathToFileURL("downloads/index.html").href;
-const browser = await chromium.launch();
+const browser = await launchChromium();
 try {
   const page = await browser.newPage();
   const errors = [];
